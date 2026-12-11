@@ -28,6 +28,7 @@ export class CustomIcon {
       language: 'flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary!',
       notifications:
         'flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary!',
+      lock: 'flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary!',
     };
 
     return variants[this.name];
