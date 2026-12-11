@@ -1,7 +1,8 @@
 import { Component, input } from '@angular/core';
+import { ToggleComponent } from '../../../components/shared/toggle-component/toggle-component';
 
 @Component({
-  imports: [],
+  imports: [ToggleComponent],
   selector: 'app-perfil-item',
   templateUrl: './perfil-item.html',
 })
