@@ -18,4 +18,15 @@ describe('ToggleComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should update its checked state when clicked', () => {
+    const input = fixture.nativeElement.querySelector(
+      'input[type="checkbox"]',
+    ) as HTMLInputElement;
+
+    input.click();
+
+    expect(input.checked).toBe(true);
+    expect(component.checked()).toBe(true);
+  });
 });
