@@ -20,9 +20,7 @@ describe('ToggleComponent', () => {
   });
 
   it('should update its checked state when clicked', () => {
-    const input = fixture.nativeElement.querySelector(
-      'input[type="checkbox"]',
-    ) as HTMLInputElement;
+    const input = fixture.nativeElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
 
     input.click();
 
