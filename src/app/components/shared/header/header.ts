@@ -1,12 +1,13 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, inject, signal, Type } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
+import { filter, map } from 'rxjs';
 import { TitlesComponent } from '../titles-component/titles-component';
 import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
 import { InputComponent } from '../input-component/input-component';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 interface HeaderContent {
   title: string;
@@ -49,4 +50,13 @@ export class Header {
     const routeHeader = route.data['header'] as Partial<HeaderContent> | undefined;
     this.content.set({ ...defaultHeader, ...routeHeader });
   }
+
+  private breakpointObserver = inject(BreakpointObserver);
+
+  titleSize = toSignal(
+    this.breakpointObserver
+      .observe('(min-width: 1024px)')
+      .pipe(map(({ matches }) => (matches ? 'xlg' : 'lg'))),
+    { initialValue: 'lg' },
+  );
 }

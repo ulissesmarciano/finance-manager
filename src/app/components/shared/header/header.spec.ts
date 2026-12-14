@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Header } from './header';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
+import { Subject } from 'rxjs';
 
 @Component({ template: '' })
 class HeaderRouteStub {}
@@ -9,8 +11,10 @@ class HeaderRouteStub {}
 describe('Header', () => {
   let component: Header;
   let fixture: ComponentFixture<Header>;
+  let breakpointChanges: Subject<BreakpointState>;
 
   beforeEach(async () => {
+    breakpointChanges = new Subject<BreakpointState>();
     await TestBed.configureTestingModule({
       imports: [Header],
       providers: [
@@ -31,6 +35,10 @@ describe('Header', () => {
             ],
           },
         ]),
+        {
+          provide: BreakpointObserver,
+          useValue: { observe: () => breakpointChanges.asObservable() },
+        },
       ],
     }).compileComponents();
 
@@ -51,5 +59,19 @@ describe('Header', () => {
       title: 'Transações',
       subtitle: 'Acompanhe seus lançamentos',
     });
+  });
+
+  it('uses xlg at the lg breakpoint and lg below it', () => {
+    breakpointChanges.next({
+      matches: true,
+      breakpoints: { '(min-width: 1024px)': true },
+    });
+    expect(component.titleSize()).toBe('xlg');
+
+    breakpointChanges.next({
+      matches: false,
+      breakpoints: { '(min-width: 1024px)': false },
+    });
+    expect(component.titleSize()).toBe('lg');
   });
 });
