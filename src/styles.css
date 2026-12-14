@@ -192,6 +192,15 @@
 
 .mat-datepicker-content:has(.date-range-picker-panel) {
   background-color: var(--color-primary-foreground, #fff);
+  --mat-datepicker-calendar-date-in-range-state-background-color: var(--color-primary);
+  --mat-datepicker-calendar-date-selected-state-background-color: var(--color-primary);
+  --mat-datepicker-calendar-date-selected-state-text-color: var(--color-primary-foreground);
+}
+
+.mat-datepicker-content:has(.date-range-picker-panel)
+  .mat-calendar-body-in-preview
+  .mat-calendar-body-cell-preview {
+  background-color: var(--color-primary);
 }
 
 .date-range-field {
