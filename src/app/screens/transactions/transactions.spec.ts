@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { TransactionModalState } from './transaction-modal-state';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 registerLocaleData(localePt, 'pt-BR');
 
@@ -27,6 +28,58 @@ describe('Transactions', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should render the table when transactions are available', () => {
+    expect(fixture.nativeElement.querySelector('app-transactions-table')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('app-empty-state')).toBeNull();
+  });
+
+  it('should render the filter empty state when no transactions match the filters', () => {
+    component.onFiltersChange({
+      type: 'income',
+      nature: 'Fixa',
+      paymentMethod: 'pix',
+    });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-transactions-table')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-empty-state').textContent).toContain(
+      'Nada encontrado',
+    );
+  });
+
+  it('should clear filters from the empty state and show the transactions again', () => {
+    component.onFiltersChange({
+      type: 'income',
+      nature: 'Fixa',
+      paymentMethod: 'pix',
+    });
+    fixture.detectChanges();
+
+    const clearFiltersButton = fixture.nativeElement.querySelector(
+      'app-empty-state app-button button',
+    ) as HTMLButtonElement;
+    clearFiltersButton.click();
+    fixture.detectChanges();
+
+    expect(component.filteredTransactions().length).toBeGreaterThan(0);
+    expect(fixture.nativeElement.querySelector('app-transactions-table')).toBeTruthy();
+  });
+
+  it('should render the transaction empty state when all transactions are deleted', () => {
+    const snackBar = TestBed.inject(MatSnackBar);
+
+    for (const transaction of [...component.filteredTransactions()]) {
+      component.onDeleteRequested(transaction);
+      snackBar.dismiss();
+    }
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-transactions-table')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-empty-state').textContent).toContain(
+      'Nenhuma transação neste mês',
+    );
   });
 
   it('should open the add transaction modal when clicking the add button', () => {
