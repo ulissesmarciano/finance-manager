@@ -1,7 +1,7 @@
-<div [class]="'flex justify-center items-center ' + (useVariantClasses ? variantClasses() : '')">
+<div class="flex justify-center items-center" [ngClass]="wrapperClasses()">
   <mat-icon
     fontSet="material-symbols-outlined"
     class="size-5! text-center justify-center text-20!"
-    >{{ name }}</mat-icon
+    >{{ name() }}</mat-icon
   >
 </div>

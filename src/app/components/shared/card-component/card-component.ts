@@ -2,7 +2,7 @@ import { Component, input, signal } from '@angular/core';
 import { Metric } from './metric/metric';
 import { DateRangePicker } from '../date-range-picker/date-range-picker';
 import { Button } from '../button/button';
-import { CustomIcon, type IconName } from '../custom-icon/custom-icon';
+import { CustomIcon, type IconName, type IconVariant } from '../custom-icon/custom-icon';
 import { BarChart } from './bar-chart/bar-chart';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { DoughnutChart } from './doughnut-chart/doughnut-chart';
@@ -43,6 +43,7 @@ interface DonutChartItem {
 export class CardComponent {
   type = input<CardType>('metrics');
   topIcon = input<IconName | null>(null);
+  topIconVariant = input<IconVariant>('primary');
   barType = input<BarType | null>(null);
   leftIcon = input<IconName | null>(null);
   metricChipType = input<MetricChipType>('metricChipComponent');
