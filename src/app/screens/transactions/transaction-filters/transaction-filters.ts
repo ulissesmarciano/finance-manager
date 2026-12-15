@@ -51,6 +51,13 @@ export class TransactionFilters {
     this.emitFilters();
   }
 
+  clearFilters(): void {
+    this.selectedType = 'all';
+    this.selectedNature = 'all';
+    this.selectedPaymentMethod = 'all';
+    this.emitFilters();
+  }
+
   private emitFilters(): void {
     this.filtersChange.emit({
       type: this.selectedType,
