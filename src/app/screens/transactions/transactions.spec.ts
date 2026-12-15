@@ -7,12 +7,31 @@ import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { TransactionModalState } from './transaction-modal-state';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import type { Transaction } from './transactions-data';
 
 registerLocaleData(localePt, 'pt-BR');
+
+const testTransaction: Transaction = {
+  id: 'tx-2026-08-21-design',
+  icon: 'account_balance_wallet',
+  description: 'Freelance de design',
+  category: 'Salário',
+  type: 'income',
+  nature: 'Variável',
+  paymentMethod: 'pix',
+  status: 'Pago',
+  date: '2026-08-21',
+  amount: 850,
+};
 
 describe('Transactions', () => {
   let component: Transactions;
   let fixture: ComponentFixture<Transactions>;
+
+  const seedTransaction = (): void => {
+    component.onTransactionCreated({ ...testTransaction });
+    fixture.detectChanges();
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -30,12 +49,23 @@ describe('Transactions', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should render the transaction empty state when no transactions are loaded', () => {
+    expect(component.filteredTransactions()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('app-transactions-table')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-empty-state').textContent).toContain(
+      'Nenhuma transação neste mês',
+    );
+  });
+
   it('should render the table when transactions are available', () => {
+    seedTransaction();
+
     expect(fixture.nativeElement.querySelector('app-transactions-table')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('app-empty-state')).toBeNull();
   });
 
   it('should render the filter empty state when no transactions match the filters', () => {
+    seedTransaction();
     component.onFiltersChange({
       type: 'income',
       nature: 'Fixa',
@@ -50,6 +80,7 @@ describe('Transactions', () => {
   });
 
   it('should clear filters from the empty state and show the transactions again', () => {
+    seedTransaction();
     component.onFiltersChange({
       type: 'income',
       nature: 'Fixa',
@@ -68,6 +99,7 @@ describe('Transactions', () => {
   });
 
   it('should render the transaction empty state when all transactions are deleted', () => {
+    seedTransaction();
     const snackBar = TestBed.inject(MatSnackBar);
 
     for (const transaction of [...component.filteredTransactions()]) {
@@ -96,6 +128,7 @@ describe('Transactions', () => {
   });
 
   it('should open the edit transaction modal when clicking an edit button', () => {
+    seedTransaction();
     const editButton = fixture.nativeElement.querySelector(
       'app-button[aria-label="Editar transação"] button',
     ) as HTMLButtonElement | null;
@@ -127,6 +160,7 @@ describe('Transactions', () => {
   });
 
   it('should filter transactions by type, nature, and payment method', () => {
+    seedTransaction();
     component.onFiltersChange({
       type: 'income',
       nature: 'all',
@@ -185,6 +219,7 @@ describe('Transactions', () => {
   });
 
   it('should update a transaction and reapply the active filters', () => {
+    seedTransaction();
     component.onFiltersChange({
       type: 'income',
       nature: 'all',
@@ -226,6 +261,7 @@ describe('Transactions', () => {
   });
 
   it('should restore a deleted transaction when the snackbar action is clicked', async () => {
+    seedTransaction();
     const originalTransactions = [...component.filteredTransactions()];
     const transactionToDelete = originalTransactions[0];
 
@@ -248,6 +284,7 @@ describe('Transactions', () => {
   });
 
   it('should ignore a delete request for a transaction that is not in the list', () => {
+    seedTransaction();
     const originalTransactions = [...component.filteredTransactions()];
     const unknownTransaction = {
       ...originalTransactions[0],
@@ -260,6 +297,7 @@ describe('Transactions', () => {
   });
 
   it('should not restore a transaction if another with the same id already exists', async () => {
+    seedTransaction();
     const transactionToDelete = component.filteredTransactions()[0];
 
     component.onDeleteRequested(transactionToDelete);
