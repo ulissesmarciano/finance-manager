@@ -22,7 +22,13 @@
       <p class="mt-2-sm max-w-96 text-center text-14 text-muted-foreground">
         Registre sua primeira receita ou despesa para começar a acompanhar seu fluxo financeiro.
       </p>
-      <app-button class="mt-6" icon="add" variant="primary" label="Nova transação"></app-button>
+      <app-button
+        class="mt-6"
+        icon="add"
+        variant="primary"
+        label="Nova transação"
+        (clicked)="clicked.emit()"
+      ></app-button>
     </div>
   </div>
 } @else if (emptyStateType() === 'transaction-filter') {
