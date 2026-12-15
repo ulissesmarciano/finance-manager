@@ -50,7 +50,12 @@
         Nenhuma transação corresponde aos filtros aplicados. Tente ajustar o período ou limpar os
         filtros.
       </p>
-      <app-button class="mt-6" variant="secondary" label="Limpar filtros"></app-button>
+      <app-button
+        class="mt-6"
+        variant="secondary"
+        label="Limpar filtros"
+        (clicked)="clicked.emit()"
+      ></app-button>
     </div>
   </div>
 } @else if (emptyStateType() === 'goals') {
