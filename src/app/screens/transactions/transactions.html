@@ -2,12 +2,19 @@
   <section class="grid gap-5 min-w-0">
     <app-transaction-filters (filtersChange)="onFiltersChange($event)"></app-transaction-filters>
 
-    <app-transactions-table
-      class="block w-full min-w-0"
-      [transactions]="filteredTransactions()"
-      (editedRequest)="onEditRequested($event)"
-      (deleteRequested)="onDeleteRequested($event)"
-    ></app-transactions-table>
+    @if (filteredTransactions().length > 0) {
+      <app-transactions-table
+        class="block w-full min-w-0"
+        [transactions]="filteredTransactions()"
+        (editedRequest)="onEditRequested($event)"
+        (deleteRequested)="onDeleteRequested($event)"
+      ></app-transactions-table>
+    } @else {
+      <app-empty-state
+        [emptyStateType]="hasTransactions() ? 'transaction-filter' : 'transaction'"
+        (clicked)="clearFilters()"
+      ></app-empty-state>
+    }
   </section>
   <button
     class="fixed bottom-6 right-6 z-30 grid size-14 place-items-center rounded-full bg-accent text-accent-foreground shadow-(--shadow-lift) transition-transform hover:scale-105 lg:hidden"

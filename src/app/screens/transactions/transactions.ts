@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ViewChild } from '@angular/core';
 import {
   TransactionFilters,
   type TransactionFiltersState,
@@ -9,15 +9,18 @@ import { Modal } from '../../components/shared/modal/modal';
 import { TransactionModalState } from './transaction-modal-state';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { EmptyState } from '../../components/shared/empty-state/empty-state';
 
 @Component({
-  imports: [TransactionFilters, TransactionsTable, Modal, MatIcon, MatSnackBarModule],
+  imports: [TransactionFilters, TransactionsTable, EmptyState, Modal, MatIcon, MatSnackBarModule],
   selector: 'app-transactions',
   templateUrl: './transactions.html',
 })
 export class Transactions {
   readonly transactionModalState = inject(TransactionModalState);
+  @ViewChild(TransactionFilters) private transactionFilters!: TransactionFilters;
   private transactions: Transaction[] = [...TRANSACTIONS];
+  hasTransactions = signal(this.transactions.length > 0);
   private activeFilters: TransactionFiltersState = {
     type: 'all',
     nature: 'all',
@@ -29,6 +32,10 @@ export class Transactions {
   onFiltersChange(filters: TransactionFiltersState): void {
     this.activeFilters = filters;
     this.applyFilters();
+  }
+
+  clearFilters(): void {
+    this.transactionFilters.clearFilters();
   }
 
   onAddRequested(): void {
@@ -91,6 +98,7 @@ export class Transactions {
   private readonly snackBar = inject(MatSnackBar);
 
   private applyFilters(): void {
+    this.hasTransactions.set(this.transactions.length > 0);
     this.filteredTransactions.set(
       this.transactions.filter((transaction) => {
         const matchesType =
