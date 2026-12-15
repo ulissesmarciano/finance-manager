@@ -20,10 +20,29 @@ describe('CustomIcon', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should apply the sucess clas when icon name is north-east', () => {
+  it('should use the selected palette independently of the icon name', () => {
     fixture.componentRef.setInput('name', 'north_east');
+    fixture.componentRef.setInput('variant', 'success');
     fixture.detectChanges();
 
-    expect(component.variantClasses()).toContain('bg-success-soft');
+    expect(component.variantClasses()).toBe('text-success');
+    expect(component.backgroundClasses()).toBe('bg-success-soft');
+
+    fixture.componentRef.setInput('name', 'warning');
+    fixture.componentRef.setInput('variant', 'accent');
+    fixture.detectChanges();
+    expect(component.variantClasses()).toBe('text-accent');
+    expect(component.backgroundClasses()).toBe('bg-accent-soft');
+  });
+
+  it('should allow hiding the background while keeping the icon color', () => {
+    fixture.componentRef.setInput('variant', 'success');
+    fixture.componentRef.setInput('showBackground', false);
+    fixture.detectChanges();
+
+    const wrapper = fixture.nativeElement.querySelector('div') as HTMLDivElement;
+
+    expect(wrapper.classList).toContain('text-success');
+    expect(wrapper.classList).not.toContain('bg-success-soft');
   });
 });
