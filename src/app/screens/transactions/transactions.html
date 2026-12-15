@@ -12,7 +12,7 @@
     } @else {
       <app-empty-state
         [emptyStateType]="hasTransactions() ? 'transaction-filter' : 'transaction'"
-        (clicked)="clearFilters()"
+        (clicked)="hasTransactions() ? clearFilters() : onAddRequested()"
       ></app-empty-state>
     }
   </section>
