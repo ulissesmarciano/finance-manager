@@ -6,13 +6,22 @@ import {
 import { TransactionsTable } from './transactions-table/transactions-table';
 import { TRANSACTIONS, type Transaction } from './transactions-data';
 import { Modal } from '../../components/shared/modal/modal';
+import { TransactionModalForm } from './transaction-modal-form/transaction-modal-form';
 import { TransactionModalState } from './transaction-modal-state';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { EmptyState } from '../../components/shared/empty-state/empty-state';
 
 @Component({
-  imports: [TransactionFilters, TransactionsTable, EmptyState, Modal, MatIcon, MatSnackBarModule],
+  imports: [
+    TransactionFilters,
+    TransactionsTable,
+    EmptyState,
+    Modal,
+    TransactionModalForm,
+    MatIcon,
+    MatSnackBarModule,
+  ],
   selector: 'app-transactions',
   templateUrl: './transactions.html',
 })
