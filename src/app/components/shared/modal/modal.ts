@@ -16,6 +16,7 @@ export class Modal {
   confirmDisabled = input(false);
   closed = output<void>();
   confirmed = output<void>();
+  confirmIcon = input<string | null>(null);
 
   handleOverlayKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
