@@ -63,3 +63,14 @@
     <app-empty-state emptyStateType="goals"></app-empty-state>
   }
 </div>
+
+<app-modal
+  [isOpen]="targetQuotesModalState.isOpen()"
+  title="Novo orçamento"
+  subtitle="Defina o limite mensal para uma categoria de despesas."
+  confirmLabel=" Adicionar orçamento"
+  (closed)="targetQuotesModalState.close()"
+  confirmIcon="add"
+>
+<app-quote-modal-form></app-quote-modal-form>
+</app-modal>
