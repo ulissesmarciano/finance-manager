@@ -27,8 +27,21 @@
 
 <app-modal
   [isOpen]="transactionModalState.isOpen()"
-  [transactionToEdit]="editingTransaction"
+  [title]="editingTransaction ? 'Editar transação' : 'Nova transação'"
+  [subtitle]="
+    editingTransaction
+      ? 'Atualize os dados do lançamento'
+      : 'Registre um lançamento em poucos segundos'
+  "
+  [confirmLabel]="editingTransaction ? 'Salvar alterações' : 'Salvar transação'"
   (closed)="onModalClosed()"
-  (transactionCreated)="onTransactionCreated($event)"
-  (transactionUpdated)="onTransactionUpdated($event)"
-></app-modal>
+  (confirmed)="transactionEditor.onSubmit()"
+>
+  <app-transaction-modal-form
+    #transactionEditor
+    [transactionToEdit]="editingTransaction"
+    (transactionCreated)="onTransactionCreated($event)"
+    (transactionUpdated)="onTransactionUpdated($event)"
+    (saved)="onModalClosed()"
+  ></app-transaction-modal-form>
+</app-modal>
