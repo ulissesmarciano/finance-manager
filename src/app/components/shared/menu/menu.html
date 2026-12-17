@@ -1,57 +1,62 @@
 <ul class="flex w-full flex-row flex-nowrap pb-3 px-5 gap-1 lg:flex-col lg:p-0">
   <li>
     <app-button
-      class="block w-full [&>button]:w-full"
+      class="block w-full [&>button]:w-full text-muted-foreground"
       contentAlign="start"
       label="Painel"
       icon="dashboard"
       route="/dashboard"
-      variant="outlined-secondary"
+      variant="secondary"
       activeVariant="primary"
+      hoverColor="secondary"
     ></app-button>
   </li>
   <li>
     <app-button
-      class="block w-full [&>button]:w-full"
+      class="block w-full [&>button]:w-full text-muted-foreground"
       contentAlign="start"
       label="Transações"
       icon="swap_horiz"
       route="/transactions"
-      variant="outlined-secondary"
+      variant="secondary"
       activeVariant="primary"
+      [outlined]="false"
     ></app-button>
   </li>
   <li>
     <app-button
-      class="block w-full [&>button]:w-full"
+      class="block w-full [&>button]:w-full text-muted-foreground"
       contentAlign="start"
       label="Cartões e Contas"
       icon="credit_card"
       route="/cards-accounts"
-      variant="outlined-secondary"
+      variant="secondary"
       activeVariant="primary"
+      [outlined]="false"
     ></app-button>
   </li>
   <li>
     <app-button
-      class="block w-full [&>button]:w-full"
+      class="block w-full [&>button]:w-full text-muted-foreground"
       contentAlign="start"
       label="Orçamentos e Metas"
       icon="target"
       route="/targets-quotes"
-      variant="outlined-secondary"
+      variant="secondary"
       activeVariant="primary"
+      [outlined]="false"
     ></app-button>
   </li>
   <li>
     <app-button
-      class="block w-full [&>button]:w-full"
+      class="block w-full [&>button]:w-full text-muted-foreground"
       contentAlign="start"
       label="Configurações"
       icon="settings"
       route="/configuration"
-      variant="outlined-secondary"
+      variant="secondary"
       activeVariant="primary"
+      [outlined]="false"
     ></app-button>
   </li>
 </ul>
