@@ -52,6 +52,8 @@ export class Button {
         return 'hover:bg-button-secondary-hover';
       case 'accent':
         return 'hover:bg-button-accent';
+      case 'destructive-soft':
+        return 'hover:bg-button-destructive-soft';
       default:
         return '';
     }
