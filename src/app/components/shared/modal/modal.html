@@ -13,19 +13,25 @@
       (click)="$event.stopPropagation()"
       (keydown)="handleContentKeydown($event)"
     >
-      <div class="flex items-center justify-between gap-4">
-        <app-titles-component
-          class="min-w-0 flex-1"
-          [title]="title()"
-          [subtitle]="subtitle()"
-          [size]="'ml'"
-        ></app-titles-component>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          @if (modalIcon()) {
+            <app-custom-icon [name]="modalIcon()"></app-custom-icon>
+          }
+          <app-titles-component
+            class="min-w-0 flex-1"
+            [title]="title()"
+            [subtitle]="subtitle()"
+            [size]="'ml'"
+          ></app-titles-component>
+        </div>
         <app-button
           class="shrink-0"
           variant="secondary"
           icon="close"
           aria-label="Fechar modal"
           (clicked)="close()"
+          [outlined]="true"
         ></app-button>
       </div>
       <div class="mt-5">
@@ -37,6 +43,7 @@
           [label]="cancelLabel()"
           variant="third"
           (clicked)="close()"
+          [outlined]="true"
         ></app-button>
         <app-button
           class="min-w-0 flex-1 [&>button]:w-full sm:[&>button]:w-fit sm:flex-none"

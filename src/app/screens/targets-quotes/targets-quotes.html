@@ -28,6 +28,9 @@
         <app-card-component
           type="budget"
           [title]="budget.category"
+          [optionsIcon]="true"
+          (editRequested)="onEditBudgetRequested(budget)"
+          (deleteRequested)="onDeleteBudgetRequested(budget)"
           barType="single-bar"
           singleBarType="descending"
           [valueRange]="{ current: budget.spent, total: budget.limit }"
@@ -66,11 +69,23 @@
 
 <app-modal
   [isOpen]="targetQuotesModalState.isOpen()"
-  title="Novo orçamento"
-  subtitle="Defina o limite mensal para uma categoria de despesas."
-  confirmLabel=" Adicionar orçamento"
-  (closed)="targetQuotesModalState.close()"
-  confirmIcon="add"
+  [title]="editingBudget ? 'Editar orçamento' : 'Novo orçamento'"
+  [subtitle]="
+    editingBudget
+      ? 'Atualize o limite mensal desta categoria.'
+      : 'Defina o limite mensal para uma categoria de despesas.'
+  "
+  [confirmLabel]="editingBudget ? 'Salvar alterações' : 'Adicionar orçamento'"
+  (closed)="onModalClosed()"
+  (confirmed)="quoteEditor.onSubmit()"
+  [confirmIcon]="editingBudget ? null : 'add'"
+  modalIcon="target"
 >
-  <app-quote-modal-form></app-quote-modal-form>
+  <app-quote-modal-form
+    #quoteEditor
+    [budgetToEdit]="editingBudget"
+    (budgetCreated)="onBudgetCreated($event)"
+    (budgetUpdated)="onBudgetUpdated($event)"
+    (saved)="onModalClosed()"
+  ></app-quote-modal-form>
 </app-modal>

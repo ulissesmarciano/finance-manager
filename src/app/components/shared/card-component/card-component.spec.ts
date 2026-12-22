@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { describe, beforeEach, it, expect } from 'vitest';
+import { provideRouter } from '@angular/router';
+import { describe, beforeEach, it, expect, vi } from 'vitest';
 import { CardComponent } from './card-component';
 
 describe('CardComponent', () => {
@@ -9,6 +10,7 @@ describe('CardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CardComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CardComponent);
@@ -18,6 +20,45 @@ describe('CardComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should open the budget options menu and emit the selected action', () => {
+    fixture.componentRef.setInput('type', 'budget');
+    fixture.componentRef.setInput('optionsIcon', 'more_vert');
+    const editSpy = vi.fn();
+    const deleteSpy = vi.fn();
+    component.editRequested.subscribe(editSpy);
+    component.deleteRequested.subscribe(deleteSpy);
+    fixture.detectChanges();
+
+    const optionsButton = fixture.nativeElement.querySelector(
+      'app-button button',
+    ) as HTMLButtonElement;
+    optionsButton.click();
+    fixture.detectChanges();
+
+    const menu = fixture.nativeElement.querySelector('[role="menu"]') as HTMLElement;
+    expect(menu.textContent).toContain('Editar');
+    expect(menu.textContent).toContain('Excluir');
+
+    const editOption = menu.querySelector('[role="menuitem"]') as HTMLButtonElement;
+    editOption.click();
+    fixture.detectChanges();
+
+    expect(editSpy).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="menu"]')).toBeNull();
+
+    optionsButton.click();
+    fixture.detectChanges();
+
+    const deleteOption = fixture.nativeElement.querySelectorAll(
+      '[role="menuitem"]',
+    )[1] as HTMLButtonElement;
+    deleteOption.click();
+    fixture.detectChanges();
+
+    expect(deleteSpy).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="menu"]')).toBeNull();
   });
 
   it('should update the selected period', () => {
