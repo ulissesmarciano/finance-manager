@@ -113,17 +113,13 @@ describe('TargetsQuotes', () => {
     const firstBudgetCard = fixture.nativeElement.querySelector(
       'app-card-component[type="budget"]',
     ) as HTMLElement;
-    const optionsButton = firstBudgetCard.querySelector(
-      'app-button button',
-    ) as HTMLButtonElement;
+    const optionsButton = firstBudgetCard.querySelector('app-button button') as HTMLButtonElement;
 
     optionsButton.click();
     fixture.detectChanges();
 
     const menu = firstBudgetCard.querySelector('[role="menu"]') as HTMLElement;
-    const editButton = menu.querySelector(
-      'app-button button',
-    ) as HTMLButtonElement;
+    const editButton = menu.querySelector('app-button button') as HTMLButtonElement;
 
     editButton.click();
     fixture.detectChanges();
