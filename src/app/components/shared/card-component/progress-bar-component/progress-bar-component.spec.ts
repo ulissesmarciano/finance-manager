@@ -55,6 +55,29 @@ describe('ProgressBarComponent', () => {
     expect(progressBar.classList.contains('bg-accent')).toBe(true);
   });
 
+  it('should apply the destructive variant to a descending bar at 100 percent', () => {
+    fixture.componentRef.setInput('barType', 'single-bar');
+    fixture.componentRef.setInput('singleBarType', 'descending');
+    fixture.componentRef.setInput('percentage', 100);
+    fixture.detectChanges();
+
+    const progressBar = fixture.nativeElement.querySelector('span') as HTMLSpanElement;
+
+    expect(progressBar.classList.contains('bg-destructive')).toBe(true);
+  });
+
+  it('should not apply the destructive variant to a growing bar at 100 percent', () => {
+    fixture.componentRef.setInput('barType', 'single-bar');
+    fixture.componentRef.setInput('singleBarType', 'growing');
+    fixture.componentRef.setInput('percentage', 100);
+    fixture.detectChanges();
+
+    const progressBar = fixture.nativeElement.querySelector('span') as HTMLSpanElement;
+
+    expect(progressBar.classList.contains('bg-primary')).toBe(true);
+    expect(progressBar.classList.contains('bg-destructive')).toBe(false);
+  });
+
   it('should show the current, total, remaining values, and derive the percentage from the range', () => {
     fixture.componentRef.setInput('barType', 'single-bar');
     fixture.componentRef.setInput('valueRange', { current: 200, total: 1000 });

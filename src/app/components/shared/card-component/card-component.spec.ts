@@ -167,4 +167,20 @@ describe('CardComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('81% usado');
     expect(fixture.nativeElement.textContent).toContain('Você está se aproximando do limite.');
   });
+
+  it('should show the actual over-limit percentage without changing the bar style', () => {
+    fixture.componentRef.setInput('type', 'budget');
+    fixture.componentRef.setInput('barType', 'single-bar');
+    fixture.componentRef.setInput('singleBarType', 'descending');
+    fixture.componentRef.setInput('valueRange', { current: 1200, total: 1000 });
+    fixture.detectChanges();
+
+    const progressBar = fixture.nativeElement.querySelector(
+      'app-progress-bar-component span',
+    ) as HTMLSpanElement;
+
+    expect(fixture.nativeElement.textContent).toContain('120% usado');
+    expect(progressBar.style.width).toBe('100%');
+    expect(progressBar.classList.contains('bg-destructive')).toBe(true);
+  });
 });
