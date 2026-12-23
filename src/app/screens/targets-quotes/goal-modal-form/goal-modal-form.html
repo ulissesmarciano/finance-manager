@@ -1,0 +1,39 @@
+<form class="grid gap-5" [formGroup]="goalForm" (ngSubmit)="onGoalSubmit()">
+  <app-input-component
+    type="text"
+    label="Nome da Meta"
+    placeholder="Ex.: Reserva de emergência"
+    formControlName="goalName"
+    [hasError]="hasError(goalForm.controls.goalName)"
+    [errorMessage]="getErrorMessage(goalForm.controls.goalName)"
+  ></app-input-component>
+  <app-input-component
+    type="number"
+    label="Valor objetivo (R$)"
+    placeholder="0,00"
+    formControlName="goalAmount"
+    [hasError]="hasError(goalForm.controls.goalAmount)"
+    [errorMessage]="getErrorMessage(goalForm.controls.goalAmount)"
+  >
+  </app-input-component>
+  <app-input-component
+    type="number"
+    label="Valor já guardado (R$)"
+    placeholder="0,00"
+    formControlName="savedAmount"
+    [hasError]="hasError(goalForm.controls.savedAmount)"
+    [errorMessage]="getErrorMessage(goalForm.controls.savedAmount)"
+  >
+  </app-input-component>
+  <app-input-component
+    type="date"
+    label="Data desejada · opcional"
+    formControlName="date"
+    [hasError]="hasError(goalForm.controls.date)"
+    [errorMessage]="getErrorMessage(goalForm.controls.date)"
+  >
+  </app-input-component>
+  <p class="text-12 text-muted-foreground">
+    Os orçamentos adicionados ficam nesta tela até você sair ou recarregar a página.
+  </p>
+</form>

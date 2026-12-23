@@ -6,18 +6,32 @@ import {
   TARGETS_QUOTES_DATA,
   type BudgetCategory,
   type TargetsQuotesData,
+  type SavingsGoal,
 } from './data/targets-quotes-data';
 import { EmptyState } from '../../components/shared/empty-state/empty-state';
 import { Modal } from '../../components/shared/modal/modal';
 import { TargetQuotesModalState } from './target-quotes-modal-state';
 import { QuoteModalForm } from './quote-modal-form/quote-modal-form';
+import { Button } from '../../components/shared/button/button';
+import { GoalModalForm } from './goal-modal-form/goal-modal-form';
+import { GoalModalState } from './goal-modal-state';
 
 @Component({
-  imports: [CardComponent, TitlesComponent, DatePipe, EmptyState, Modal, QuoteModalForm],
+  imports: [
+    CardComponent,
+    TitlesComponent,
+    DatePipe,
+    EmptyState,
+    Modal,
+    QuoteModalForm,
+    GoalModalForm,
+    Button,
+  ],
   selector: 'app-targets-quotes',
   templateUrl: './targets-quotes.html',
 })
 export class TargetsQuotes {
+  readonly goalModalState = inject(GoalModalState);
   readonly targetQuotesModalState = inject(TargetQuotesModalState);
   readonly data = signal<TargetsQuotesData>(TARGETS_QUOTES_DATA);
   editingBudget: BudgetCategory | null = null;
@@ -53,6 +67,7 @@ export class TargetsQuotes {
 
   onModalClosed(): void {
     this.targetQuotesModalState.close();
+    this.goalModalState.close();
     this.editingBudget = null;
   }
 
@@ -60,6 +75,13 @@ export class TargetsQuotes {
     this.data.update((data) => ({
       ...data,
       budgets: [...data.budgets, budget],
+    }));
+  }
+
+  onGoalCreated(goal: SavingsGoal): void {
+    this.data.update((data) => ({
+      ...data,
+      goals: [...data.goals, goal],
     }));
   }
 

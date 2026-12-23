@@ -40,18 +40,31 @@
   </section>
   @if (data().goals.length > 0) {
     <section class="p-6 bg-primary-foreground rounded-lg shadow-md border border-border">
-      <app-titles-component
-        title="Metas de economia"
-        subtitle="Objetivos de longo prazo que você financia mensalmente"
-        size="md"
-      ></app-titles-component>
+      <div class="flex items-center justify-between">
+        <app-titles-component
+          title="Metas de economia"
+          subtitle="Objetivos de longo prazo que você financia mensalmente"
+          size="md"
+        ></app-titles-component>
+        <app-button
+          variant="secondary-soft"
+          label="Nova meta"
+          icon="add"
+          [outlined]="true"
+          (clicked)="goalModalState.open()"
+        ></app-button>
+      </div>
       <div class="grid gap-5 md:grid-cols-3 mt-6">
         @for (goal of data().goals; track goal.id) {
           <app-card-component
             type="metrics"
             topIcon="target"
             [metricTitle]="goal.name"
-            [metricLabel]="'Data alvo ' + (goal.targetDate | date: 'MMM y' : 'UTC' : 'pt-BR')"
+            [metricLabel]="
+              goal.targetDate
+                ? 'Data alvo ' + (goal.targetDate | date: 'MMM y' : 'UTC' : 'pt-BR')
+                : 'Sem data alvo'
+            "
             [value]="formatCurrency(goal.currentAmount)"
             [foot]="'de ' + formatCurrency(goal.targetAmount)"
             barType="single-bar"
@@ -88,4 +101,21 @@
     (budgetUpdated)="onBudgetUpdated($event)"
     (saved)="onModalClosed()"
   ></app-quote-modal-form>
+</app-modal>
+
+<app-modal
+  [isOpen]="goalModalState.isOpen()"
+  [title]="'Nova meta'"
+  [subtitle]="'Transforme um objetivo em um plano para juntar dinheiro.'"
+  [confirmLabel]="'Criar meta'"
+  (closed)="onModalClosed()"
+  (confirmed)="goalEditor.onGoalSubmit()"
+  [confirmIcon]="'add'"
+  modalIcon="target"
+>
+  <app-goal-modal-form
+    #goalEditor
+    (goalCreated)="onGoalCreated($event)"
+    (saved)="onModalClosed()"
+  ></app-goal-modal-form>
 </app-modal>
