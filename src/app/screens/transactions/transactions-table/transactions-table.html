@@ -69,14 +69,18 @@
             >
               <app-button
                 size="sm"
-                variant="only-icon-secondary"
+                class="text-muted-foreground"
+                variant="secondary"
+                [outlined]="true"
                 icon="edit"
                 aria-label="Editar transação"
                 (clicked)="editedRequest.emit(transaction)"
               ></app-button>
               <app-button
                 size="sm"
-                variant="only-icon-secondary"
+                class="text-muted-foreground"
+                variant="secondary"
+                [outlined]="true"
                 icon="delete"
                 aria-label="Excluir transação"
                 (clicked)="deleteRequested.emit(transaction)"

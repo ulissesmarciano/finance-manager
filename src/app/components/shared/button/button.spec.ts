@@ -61,4 +61,32 @@ describe('Button', () => {
     expect(button.classList.contains('bg-button-secondary')).toBe(true);
     expect(button.classList.contains('text-16')).toBe(true);
   });
+
+  it('should apply outlined and hover color classes when set', () => {
+    fixture.componentRef.setInput('outlined', true);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+    expect(button.classList.contains('border')).toBe(true);
+    expect(button.classList.contains('border-border')).toBe(true);
+  });
+
+  it('should apply the secondary hover color class when set', () => {
+    fixture.componentRef.setInput('hoverColor', 'secondary');
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+    expect(button.classList.contains('hover:bg-button-secondary-hover')).toBe(true);
+  });
+
+  it('should apply the accent hover color class when set', () => {
+    fixture.componentRef.setInput('hoverColor', 'accent');
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+    expect(button.classList.contains('hover:bg-button-accent')).toBe(true);
+  });
 });

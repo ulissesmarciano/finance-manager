@@ -1,9 +1,9 @@
-@if (emptyStateType === 'transaction') {
+@if (emptyStateType() === 'transaction') {
   <div class="flex flex-col p-6 bg-primary-foreground rounded-lg shadow-md border border-border">
     <app-titles-component
       size="md"
-      [title]="emptyStateTitle"
-      [subtitle]="emptyStateSubtitle"
+      [title]="'Sem transações'"
+      [subtitle]="'Estado inicial do mês — nenhum lançamento registrado ainda.'"
     ></app-titles-component>
     <div
       class="py-14 px-6 flex flex-col items-center border border-dashed border-border rounded-lg"
@@ -18,19 +18,25 @@
         </div>
         <mat-icon class="text-28! size-7!">local_atm</mat-icon>
       </div>
-      <h3 class="mt-5 text-foreground text-16 font-bold">{{ emptSytateContentTitle }}</h3>
+      <h3 class="mt-5 text-foreground text-16 font-bold">Nenhuma transação neste mês</h3>
       <p class="mt-2-sm max-w-96 text-center text-14 text-muted-foreground">
-        {{ emptyStateContentText }}
+        Registre sua primeira receita ou despesa para começar a acompanhar seu fluxo financeiro.
       </p>
-      <app-button class="mt-6" icon="add" variant="primary" label="Nova transação"></app-button>
+      <app-button
+        class="mt-6"
+        icon="add"
+        variant="primary"
+        label="Nova transação"
+        (clicked)="clicked.emit()"
+      ></app-button>
     </div>
   </div>
-} @else if (emptyStateType === 'transaction-filter') {
+} @else if (emptyStateType() === 'transaction-filter') {
   <div class="flex flex-col p-6 bg-primary-foreground rounded-lg shadow-md border border-border">
     <app-titles-component
       size="md"
-      [title]="emptyStateTitle"
-      [subtitle]="emptyStateSubtitle"
+      [title]="'Nada encontrado'"
+      [subtitle]="'Nenhuma transação corresponde aos filtros aplicados. Tente ajustar o período ou limpar os filtros.'"
     ></app-titles-component>
     <div
       class="py-14 px-6 flex flex-col items-center border border-dashed border-border rounded-lg"
@@ -45,19 +51,25 @@
         </div>
         <mat-icon class="text-28! size-7!">search_off</mat-icon>
       </div>
-      <h3 class="mt-5 text-foreground text-16 font-bold">{{ emptSytateContentTitle }}</h3>
+      <h3 class="mt-5 text-foreground text-16 font-bold">Nada encontrado</h3>
       <p class="mt-2-sm max-w-96 text-center text-14 text-muted-foreground">
-        {{ emptyStateContentText }}
+        Nenhuma transação corresponde aos filtros aplicados. Tente ajustar o período ou limpar os
+        filtros.
       </p>
-      <app-button class="mt-6" variant="secondary" label="Limpar filtros"></app-button>
+      <app-button
+        class="mt-6"
+        variant="secondary"
+        label="Limpar filtros"
+        (clicked)="clicked.emit()"
+      ></app-button>
     </div>
   </div>
-} @else if (emptyStateType === 'goals') {
+} @else if (emptyStateType() === 'goals') {
   <div class="flex flex-col p-6 bg-primary-foreground rounded-lg shadow-md border border-border">
     <app-titles-component
       size="md"
-      [title]="emptyStateTitle"
-      [subtitle]="emptyStateSubtitle"
+      [title]="'Sem metas de economia'"
+      [subtitle]="'Sem metas de economia'"
     ></app-titles-component>
     <div
       class="py-14 px-6 flex flex-col items-center border border-dashed border-border rounded-lg"
@@ -72,9 +84,10 @@
         </div>
         <mat-icon fontSet="material-symbols-outlined" class="text-28! size-7!">savings</mat-icon>
       </div>
-      <h3 class="mt-5 text-foreground text-16 font-bold">{{ emptSytateContentTitle }}</h3>
+      <h3 class="mt-5 text-foreground text-16 font-bold">Você ainda não tem metas</h3>
       <p class="mt-2-sm max-w-96 text-center text-14 text-muted-foreground">
-        {{ emptyStateContentText }}
+        Crie uma meta de economia — como uma viagem ou uma reserva de emergência — e acompanhe seu
+        progresso aqui.
       </p>
       <app-button
         class="mt-6"

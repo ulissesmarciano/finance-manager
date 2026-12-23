@@ -8,6 +8,7 @@ import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
 import { InputComponent } from '../input-component/input-component';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { Menu } from '../menu/menu';
 
 interface HeaderContent {
   title: string;
@@ -21,7 +22,7 @@ const defaultHeader: HeaderContent = {
 };
 
 @Component({
-  imports: [TitlesComponent, Avatar, Button, InputComponent, NgComponentOutlet],
+  imports: [TitlesComponent, Avatar, Button, InputComponent, NgComponentOutlet, Menu],
   selector: 'app-header',
   templateUrl: './header.html',
 })

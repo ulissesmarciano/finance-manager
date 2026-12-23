@@ -48,4 +48,19 @@ describe('TransactionFilters', () => {
 
     expect(emitted).toEqual([{ type: 'all', nature: 'all', paymentMethod: 'pix' }]);
   });
+
+  it('should clear all selected filters', () => {
+    const emitted: TransactionFiltersState[] = [];
+    component.filtersChange.subscribe((filters) => emitted.push(filters));
+
+    component.selectType('income');
+    component.selectNature('Fixa');
+    component.selectPaymentMethod('pix');
+    component.clearFilters();
+
+    expect(component.selectedType).toBe('all');
+    expect(component.selectedNature).toBe('all');
+    expect(component.selectedPaymentMethod).toBe('all');
+    expect(emitted.at(-1)).toEqual({ type: 'all', nature: 'all', paymentMethod: 'all' });
+  });
 });

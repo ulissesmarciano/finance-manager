@@ -1,8 +1,8 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Metric } from './metric/metric';
 import { DateRangePicker } from '../date-range-picker/date-range-picker';
 import { Button } from '../button/button';
-import { CustomIcon, type IconName } from '../custom-icon/custom-icon';
+import { CustomIcon, type IconName, type IconVariant } from '../custom-icon/custom-icon';
 import { BarChart } from './bar-chart/bar-chart';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { DoughnutChart } from './doughnut-chart/doughnut-chart';
@@ -43,6 +43,7 @@ interface DonutChartItem {
 export class CardComponent {
   type = input<CardType>('metrics');
   topIcon = input<IconName | null>(null);
+  topIconVariant = input<IconVariant>('primary');
   barType = input<BarType | null>(null);
   leftIcon = input<IconName | null>(null);
   metricChipType = input<MetricChipType>('metricChipComponent');
@@ -68,11 +69,29 @@ export class CardComponent {
   donutChartType = input<'default' | 'custom'>('default');
   progressBarPercentage = input<number>(0);
   singleBarType = input<'growing' | 'descending'>('growing');
+  optionsIcon = input<boolean | null>(null);
+  editRequested = output<void>();
+  deleteRequested = output<void>();
 
   selectedPeriod = signal<Period>('this-month');
+  optionsMenuOpen = signal(false);
 
   selectPeriod(period: Period) {
     this.selectedPeriod.set(period);
+  }
+
+  toggleOptionsMenu() {
+    this.optionsMenuOpen.update((isOpen) => !isOpen);
+  }
+
+  requestEdit() {
+    this.optionsMenuOpen.set(false);
+    this.editRequested.emit();
+  }
+
+  requestDelete() {
+    this.optionsMenuOpen.set(false);
+    this.deleteRequested.emit();
   }
 
   budgetPercentage(): number | null {
@@ -82,6 +101,12 @@ export class CardComponent {
   }
 
   budgetChipIndicator(): number | null {
+    const range = this.valueRange();
+
+    if (range !== null) {
+      return range.total <= 0 ? 0 : Math.round((range.current / range.total) * 100);
+    }
+
     const percentage = this.budgetPercentage();
 
     return percentage === null ? null : Math.round(percentage);
