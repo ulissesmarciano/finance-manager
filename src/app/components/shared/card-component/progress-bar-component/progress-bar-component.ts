@@ -30,9 +30,14 @@ export class ProgressBarComponent {
   singleBarType = input<'growing' | 'descending'>('growing');
 
   variantSingleBarClasses(): string {
-    const isBelowThreshold = this.progressPercentage() < 80;
+    const percentage = this.progressPercentage();
+    const isBelowThreshold = percentage < 80;
 
     if (this.singleBarType() === 'descending') {
+      if (percentage >= 100) {
+        return 'bg-destructive rounded-sm';
+      }
+
       return isBelowThreshold ? 'bg-primary rounded-sm' : 'bg-accent rounded-sm';
     }
 

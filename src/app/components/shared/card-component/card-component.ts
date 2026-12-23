@@ -101,6 +101,12 @@ export class CardComponent {
   }
 
   budgetChipIndicator(): number | null {
+    const range = this.valueRange();
+
+    if (range !== null) {
+      return range.total <= 0 ? 0 : Math.round((range.current / range.total) * 100);
+    }
+
     const percentage = this.budgetPercentage();
 
     return percentage === null ? null : Math.round(percentage);
