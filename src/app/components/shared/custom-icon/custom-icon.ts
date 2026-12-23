@@ -19,7 +19,7 @@ const VARIANT_CLASSES: Record<IconVariant, { color: string; background: string }
   templateUrl: './custom-icon.html',
 })
 export class CustomIcon {
-  name = input<IconName>('north_east');
+  name = input<IconName | null>(null);
   variant = input<IconVariant>('primary');
   useVariantClasses = input<boolean>(true);
   showBackground = input<boolean>(true);

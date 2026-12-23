@@ -2,8 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-type ButtonVariant =
-  'primary' | 'secondary' | 'third' | 'success' | 'outlined-secondary' | 'only-icon-secondary';
+type ButtonVariant = 'primary' | 'secondary' | 'third' | 'success';
 type Label = string | null;
 type ButtonSize = 'sm' | 'md' | 'lg';
 type ButtonType = 'button' | 'submit' | 'reset';
@@ -24,22 +23,40 @@ export class Button {
   route = input<string>();
   type = input<ButtonType>('button');
   disabled = input<boolean>(false);
+  outlined = input<boolean>(false);
+  hoverColor = input<string | null>(null);
 
   variantClasses(variant: ButtonVariant = this.variant()): string {
     const variants: Record<ButtonVariant, string> = {
       primary:
         'bg-button-primary text-primary-foreground py-3-sm font-semibold px-4 hover:translate-y-up-1',
-      secondary: 'bg-button-secondary py-3-sm font-semibold px-4 hover:bg-button-secondary-hover',
-      third: 'text-muted-foreground py-3-sm font-semibold px-4 hover:text-foreground',
+      secondary: 'bg-button-secondary py-3-sm font-semibold px-4',
+      third: 'text-muted-foreground py-3-sm font-semibold px-4',
       success:
         'bg-button-success text-primary-foreground py-3-sm font-semibold px-4 hover:translate-y-up-1',
-      'outlined-secondary':
-        'bg-button-secondary text-muted-foreground py-3-sm font-semibold px-4 hover:bg-primary-soft hover:text-foreground border-none',
-      'only-icon-secondary':
-        'bg-button-secondary text-muted-foreground py-3-sm font-semibold px-3-sm hover:bg-button-secondary-hover',
     };
 
     return variants[variant];
+  }
+
+  outlinedClasses(): string {
+    if (!this.outlined()) {
+      return '';
+    }
+    return 'border border-border';
+  }
+
+  hoverColorClasses(): string {
+    switch (this.hoverColor()) {
+      case 'secondary':
+        return 'hover:bg-button-secondary-hover';
+      case 'accent':
+        return 'hover:bg-button-accent';
+      case 'destructive-soft':
+        return 'hover:bg-button-destructive-soft';
+      default:
+        return '';
+    }
   }
 
   sizeClasses(): string {

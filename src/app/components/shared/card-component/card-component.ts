@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Metric } from './metric/metric';
 import { DateRangePicker } from '../date-range-picker/date-range-picker';
 import { Button } from '../button/button';
@@ -69,11 +69,29 @@ export class CardComponent {
   donutChartType = input<'default' | 'custom'>('default');
   progressBarPercentage = input<number>(0);
   singleBarType = input<'growing' | 'descending'>('growing');
+  optionsIcon = input<boolean | null>(null);
+  editRequested = output<void>();
+  deleteRequested = output<void>();
 
   selectedPeriod = signal<Period>('this-month');
+  optionsMenuOpen = signal(false);
 
   selectPeriod(period: Period) {
     this.selectedPeriod.set(period);
+  }
+
+  toggleOptionsMenu() {
+    this.optionsMenuOpen.update((isOpen) => !isOpen);
+  }
+
+  requestEdit() {
+    this.optionsMenuOpen.set(false);
+    this.editRequested.emit();
+  }
+
+  requestDelete() {
+    this.optionsMenuOpen.set(false);
+    this.deleteRequested.emit();
   }
 
   budgetPercentage(): number | null {

@@ -1,0 +1,22 @@
+<form class="grid gap-5" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <app-input-component
+    type="text"
+    label="Categoria"
+    placeholder="Ex.: Educação"
+    formControlName="category"
+    [hasError]="hasError(form.controls.category)"
+    [errorMessage]="getErrorMessage(form.controls.category)"
+  ></app-input-component>
+  <app-input-component
+    type="number"
+    label="Limite mensal"
+    placeholder="0,00"
+    formControlName="monthlyLimit"
+    [hasError]="hasError(form.controls.monthlyLimit)"
+    [errorMessage]="getErrorMessage(form.controls.monthlyLimit)"
+  >
+  </app-input-component>
+  <p class="text-12 text-muted-foreground">
+    Os orçamentos adicionados ficam nesta tela até você sair ou recarregar a página.
+  </p>
+</form>

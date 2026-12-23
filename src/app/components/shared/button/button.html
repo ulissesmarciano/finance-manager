@@ -1,10 +1,16 @@
 <button
+  outlined="outlined()"
+  hoverColor="hoverColor()"
   [type]="type()"
   (click)="clicked.emit()"
   [class]="
     variantClasses(routeActive.isActive ? (activeVariant() ?? variant()) : variant()) +
     ' ' +
     sizeClasses() +
+    ' ' +
+    outlinedClasses() +
+    ' ' +
+    hoverColorClasses() +
     ' ' +
     (contentAlign() === 'start' ? 'justify-start' : 'justify-center') +
     ' h-full leading-none font-semibold transform transition duration-300'

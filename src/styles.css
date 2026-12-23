@@ -75,6 +75,8 @@
   --color-button-secondary-hover: oklch(98.4% 0.005 247.9);
   --color-button-third: oklch(98.4% 0.005 247.9);
   --color-button-success: oklch(68% 0.15 158);
+  --color-button-accent: oklch(76.9% 0.161 70.1);
+  --color-button-destructive-soft: oklch(95.8% 0.03 22);
 
   /* Spacing */
   --spacing-1: 4px;
@@ -139,7 +141,6 @@
   }
 
   button {
-    border: var(--border-width-default) solid var(--border-color-default);
     border-radius: var(--radius);
     display: flex;
     align-items: center;

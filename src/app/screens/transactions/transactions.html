@@ -27,7 +27,7 @@
 
 <app-modal
   [isOpen]="transactionModalState.isOpen()"
-  [title]="editingTransaction ? 'Editar transação' : 'Nova transação'"
+  title="{{ editingTransaction ? 'Editar transação' : 'Nova transação' }}"
   [subtitle]="
     editingTransaction
       ? 'Atualize os dados do lançamento'
