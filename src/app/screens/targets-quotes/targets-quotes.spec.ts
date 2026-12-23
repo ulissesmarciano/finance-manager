@@ -3,8 +3,10 @@ import { describe, beforeEach, it, expect } from 'vitest';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
 import { TargetsQuotes } from './targets-quotes';
 import { TARGETS_QUOTES_DATA } from './data/targets-quotes-data';
+import { GoalModalForm } from './goal-modal-form/goal-modal-form';
 
 registerLocaleData(localePt, 'pt-BR');
 
@@ -35,6 +37,50 @@ describe('TargetsQuotes', () => {
     expect(
       fixture.nativeElement.querySelectorAll('app-card-component[type="budget"]'),
     ).toHaveLength(TARGETS_QUOTES_DATA.budgets.length);
+  });
+
+  it('should show when a goal has no target date', () => {
+    component.data.update((data) => ({
+      ...data,
+      goals: [
+        ...data.goals,
+        {
+          id: 'goal-without-date',
+          name: 'Meta sem data',
+          targetDate: '',
+          currentAmount: 500,
+          targetAmount: 1000,
+        },
+      ],
+    }));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Sem data alvo');
+  });
+
+  it('should calculate the goal card percentage from amounts submitted in the form', () => {
+    component.goalModalState.open();
+    fixture.detectChanges();
+
+    const goalForm = fixture.debugElement.query(By.directive(GoalModalForm))
+      .componentInstance as GoalModalForm;
+    goalForm.goalForm.setValue({
+      goalName: 'Meta percentual',
+      goalAmount: '1000',
+      savedAmount: '250',
+      date: '',
+    });
+    goalForm.onGoalSubmit();
+    fixture.detectChanges();
+
+    const goalCards = fixture.nativeElement.querySelectorAll(
+      'app-card-component',
+    ) as NodeListOf<HTMLElement>;
+    const goalCard = Array.from(goalCards).find((card) =>
+      card.textContent?.includes('Meta percentual'),
+    );
+
+    expect(goalCard?.textContent).toContain('25% concluído');
   });
 
   it('should calculate summary values from all budgets and update when one is added', () => {

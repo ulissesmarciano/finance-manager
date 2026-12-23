@@ -168,6 +168,14 @@ describe('CardComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Você está se aproximando do limite.');
   });
 
+  it('should show zero percent on the budget chip when the range total is zero', () => {
+    fixture.componentRef.setInput('type', 'budget');
+    fixture.componentRef.setInput('valueRange', { current: 100, total: 0 });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('0% usado');
+  });
+
   it('should show the actual over-limit percentage without changing the bar style', () => {
     fixture.componentRef.setInput('type', 'budget');
     fixture.componentRef.setInput('barType', 'single-bar');

@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-type ButtonVariant = 'primary' | 'secondary' | 'third' | 'success';
+type ButtonVariant = 'primary' | 'secondary' | 'secondary-soft' | 'third' | 'success';
 type Label = string | null;
 type ButtonSize = 'sm' | 'md' | 'lg';
 type ButtonType = 'button' | 'submit' | 'reset';
@@ -31,6 +31,7 @@ export class Button {
       primary:
         'bg-button-primary text-primary-foreground py-3-sm font-semibold px-4 hover:translate-y-up-1',
       secondary: 'bg-button-secondary py-3-sm font-semibold px-4',
+      'secondary-soft': 'bg-button-secondary-soft py-3-sm font-semibold px-4',
       third: 'text-muted-foreground py-3-sm font-semibold px-4',
       success:
         'bg-button-success text-primary-foreground py-3-sm font-semibold px-4 hover:translate-y-up-1',

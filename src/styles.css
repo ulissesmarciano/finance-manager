@@ -72,6 +72,7 @@
   /* Button */
   --color-button-primary: oklch(68.5% 0.169 237.3);
   --color-button-secondary: oklch(100% 0 0);
+  --color-button-secondary-soft: oklch(96.8% 0.007 247.9);
   --color-button-secondary-hover: oklch(98.4% 0.005 247.9);
   --color-button-third: oklch(98.4% 0.005 247.9);
   --color-button-success: oklch(68% 0.15 158);
