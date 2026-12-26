@@ -26,6 +26,4 @@ export class IaDrawerContent {
       this.prompt.set(textarea.value);
     }
   }
-
-  
 }

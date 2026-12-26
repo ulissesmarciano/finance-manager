@@ -25,8 +25,9 @@ describe('IaDrawerContent', () => {
     fixture.detectChanges();
 
     const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
-    const suggestionButtons = fixture.nativeElement.querySelectorAll('section button') as
-      NodeListOf<HTMLButtonElement>;
+    const suggestionButtons = fixture.nativeElement.querySelectorAll(
+      'section button',
+    ) as NodeListOf<HTMLButtonElement>;
 
     suggestionButtons[0].click();
     fixture.detectChanges();
