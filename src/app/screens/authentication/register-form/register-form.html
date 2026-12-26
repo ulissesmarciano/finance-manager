@@ -27,6 +27,18 @@
     [errorMessage]="getErrorMessage()(formGroup().controls.password)"
     [hasError]="formGroup().controls.password.invalid && formGroup().controls.password.touched"
   ></app-input-component>
+  <app-input-component
+    [label]="'Confirmar senha'"
+    [placeholder]="'*Confirmar senha'"
+    [type]="'password'"
+    [formControlName]="'confirmPassword'"
+    [errorMessage]="getErrorMessage()(formGroup().controls.confirmPassword)"
+    [hasError]="
+      (formGroup().controls.confirmPassword.invalid &&
+        formGroup().controls.confirmPassword.touched) ||
+      (formGroup().hasError('passwordMismatch') && formGroup().controls.confirmPassword.touched)
+    "
+  ></app-input-component>
   <app-button
     [label]="'Criar conta'"
     [size]="'lg'"
