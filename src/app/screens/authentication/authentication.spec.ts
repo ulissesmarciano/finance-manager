@@ -91,11 +91,16 @@ describe('Authentication', () => {
       name: 'Ulisses Marciano',
       email: 'ulisses@example.com',
       password: 'senha-segura',
+      confirmPassword: 'senha-segura',
     });
 
     component.onSubmitRegister();
 
-    expect(logSpy).toHaveBeenCalledWith('Register form submitted:', component.registerForm.value);
+    expect(logSpy).toHaveBeenCalledWith('Register form submitted:', {
+      name: 'Ulisses Marciano',
+      email: 'ulisses@example.com',
+      password: 'senha-segura',
+    });
   });
 
   it('should log an error when the register form is invalid', () => {
@@ -107,6 +112,26 @@ describe('Authentication', () => {
     expect(component.registerForm.controls.name.touched).toBe(true);
     expect(component.registerForm.controls.email.touched).toBe(true);
     expect(component.registerForm.controls.password.touched).toBe(true);
+    expect(component.registerForm.controls.confirmPassword.touched).toBe(true);
+  });
+
+  it('requires matching passwords to register', () => {
+    component.registerForm.setValue({
+      name: 'Ulisses Marciano',
+      email: 'ulisses@example.com',
+      password: 'senha-segura',
+      confirmPassword: 'outra-senha',
+    });
+
+    expect(component.registerForm.hasError('passwordMismatch')).toBe(true);
+    expect(component.registerForm.valid).toBe(false);
+
+    const confirmPassword = component.registerForm.controls.confirmPassword;
+    confirmPassword.markAsTouched();
+    expect(component.getErrorMessage(confirmPassword)).toBe('As senhas não coincidem.');
+
+    confirmPassword.setValue('senha-segura');
+    expect(component.registerForm.valid).toBe(true);
   });
 
   it('não mostra mensagem para um controle não tocado', () => {

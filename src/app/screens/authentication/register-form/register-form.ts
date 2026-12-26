@@ -14,6 +14,7 @@ export class RegisterForm {
       name: FormControl<string>;
       email: FormControl<string>;
       password: FormControl<string>;
+      confirmPassword: FormControl<string>;
     }>
   >();
   getErrorMessage = input.required<(control: AbstractControl) => string | null>();

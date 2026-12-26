@@ -2,11 +2,27 @@ import { Component, inject, signal } from '@angular/core';
 import { Logo } from '../../components/shared/logo/logo';
 import { TitlesComponent } from '../../components/shared/titles-component/titles-component';
 import { Link } from '../../components/shared/link/link';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { LoginForm } from './login-form/login-form';
 import { RegisterForm } from './register-form/register-form';
 
 type Auth = 'login' | 'register';
+
+const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const password = control.get('password')?.value;
+  const confirmPassword = control.get('confirmPassword')?.value;
+
+  return password && confirmPassword && password !== confirmPassword
+    ? { passwordMismatch: true }
+    : null;
+};
 
 @Component({
   imports: [ReactiveFormsModule, Logo, TitlesComponent, Link, LoginForm, RegisterForm],
@@ -27,11 +43,15 @@ export class Authentication {
     rememberMe: false,
   });
 
-  registerForm = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(3)]],
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]],
-  });
+  registerForm = this.fb.nonNullable.group(
+    {
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', Validators.required],
+    },
+    { validators: passwordMatchValidator },
+  );
 
   onSubmitLogin() {
     if (this.loginForm.valid) {
@@ -44,7 +64,8 @@ export class Authentication {
 
   onSubmitRegister() {
     if (this.registerForm.valid) {
-      console.log('Register form submitted:', this.registerForm.value);
+      const { name, email, password } = this.registerForm.getRawValue();
+      console.log('Register form submitted:', { name, email, password });
     } else {
       this.registerForm.markAllAsTouched();
       console.log('Register form is invalid');
@@ -60,6 +81,13 @@ export class Authentication {
     if (control.hasError('minlength')) {
       const minLength = control.getError('minlength').requiredLength;
       return `Informe pelo menos ${minLength} caracteres.`;
+    }
+
+    if (
+      control === control.parent?.get('confirmPassword') &&
+      control.parent?.hasError('passwordMismatch')
+    ) {
+      return 'As senhas não coincidem.';
     }
 
     return null;

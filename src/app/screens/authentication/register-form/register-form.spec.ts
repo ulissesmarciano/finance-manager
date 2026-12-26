@@ -20,6 +20,7 @@ describe('RegisterForm', () => {
         name: new FormControl('', { nonNullable: true }),
         email: new FormControl('', { nonNullable: true }),
         password: new FormControl('', { nonNullable: true }),
+        confirmPassword: new FormControl('', { nonNullable: true }),
       }),
     );
     fixture.componentRef.setInput('getErrorMessage', () => null);
