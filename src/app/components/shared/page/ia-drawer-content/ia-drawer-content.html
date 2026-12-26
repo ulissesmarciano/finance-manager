@@ -12,18 +12,23 @@
     maxlength="2000"
     placeholder="Ex.: gastei 312,40 no mercado ontem no cartão"
     class="mt-5 w-full resize-none rounded-xl border border-border bg-background px-4 py-3.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+    (input)="updatePrompt($event)"
+    [value]="prompt()"
   ></textarea>
   <div class="mt-3 flex flex-wrap gap-2">
     <button
       class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+      (click)="useSuggestion($event)"
     >
       Gastei 48 no almoço e 25 de Uber hoje, tudo no cartão</button
     ><button
       class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+      (click)="useSuggestion($event)"
     >
       Recebi meu salário de 8.600 na conta corrente e paguei 2.150 de aluguel no Pix</button
     ><button
       class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+      (click)="useSuggestion($event)"
     >
       Adiciona 500 na Reserva de Emergência e limita Lazer a 800 por mês
     </button>
