@@ -21,4 +21,18 @@
     <app-header></app-header>
     <router-outlet></router-outlet>
   </main>
+  <div class="group fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+    <span
+      role="tooltip"
+      class="invisible translate-y-1 rounded-full bg-button-primary px-3 py-1.5 text-12 font-semibold text-primary-foreground opacity-0 shadow-lg transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
+    >
+      Conversar com o assistente IA
+    </span>
+    <app-button
+      class="[&>button]:rounded-full [&>button]:py-4"
+      icon="smart_toy"
+      [label]="isMd() ? 'Assistente IA' : ''"
+      aria-label="Abrir assistente IA"
+    ></app-button>
+  </div>
 </div>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Menu } from '../menu/menu';
 import { RouterOutlet } from '@angular/router';
 import { Logo } from '../logo/logo';
@@ -11,4 +11,19 @@ import { Header } from '../header/header';
   selector: 'app-page',
   templateUrl: './page.html',
 })
-export class Page {}
+export class Page {
+  private readonly destroyRef = inject(DestroyRef);
+  readonly isMd = signal(false);
+
+  constructor() {
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    const update = () => this.isMd.set(mediaQuery.matches);
+
+    update();
+    mediaQuery.addEventListener('change', update);
+
+    this.destroyRef.onDestroy(() => {
+      mediaQuery.removeEventListener('change', update);
+    });
+  }
+}
