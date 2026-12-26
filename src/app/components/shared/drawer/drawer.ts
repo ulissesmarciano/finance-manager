@@ -8,6 +8,7 @@ import { Button } from '../button/button';
   templateUrl: './drawer.html',
 })
 export class Drawer {
+  isOpen = input(false);
   drawerTitle = input<string | null>(null);
   drawerSubtitle = input<string | null>(null);
   closedDrawer = output<void>();
