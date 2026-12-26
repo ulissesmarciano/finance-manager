@@ -4,6 +4,8 @@ import { vi } from 'vitest';
 import { Page } from './page';
 
 describe('Page', () => {
+  let component: Page;
+
   beforeEach(async () => {
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
@@ -69,5 +71,30 @@ describe('Page', () => {
     const routerOutlet = compiled.querySelector('router-outlet');
 
     expect(routerOutlet).toBeTruthy();
+  });
+
+  it('should open the ia drawer when clicking the button', () => {
+    const fixture = TestBed.createComponent(Page);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    const addButton = fixture.nativeElement.querySelector(
+      'app-button[aria-label="Abrir assistente IA"] button',
+    ) as HTMLButtonElement;
+
+    addButton.click();
+    fixture.detectChanges();
+
+    expect(component.iaDrawerState.isOpen()).toBe(true);
+    expect(fixture.nativeElement.querySelector('app-drawer aside')).toBeTruthy();
+  });
+
+  it('should close the ia drawer when onDrawerClosed is called', () => {
+    const fixture = TestBed.createComponent(Page);
+    component = fixture.componentInstance;
+    component.iaDrawerState.open();
+
+    component.onDrawerClosed();
+
+    expect(component.iaDrawerState.isOpen()).toBe(false);
   });
 });
