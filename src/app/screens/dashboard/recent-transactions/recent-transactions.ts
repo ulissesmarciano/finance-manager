@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import transactionsData from '../data/recent-transactions.json';
 import { TitlesComponent } from '../../../components/shared/titles-component/titles-component';
 import { Link } from '../../../components/shared/link/link';
 import { MatIcon } from '@angular/material/icon';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { categories as transactionCategories, transactions } from '../../../../data/finance';
 
 @Component({
   imports: [TitlesComponent, Link, MatIcon, DatePipe, CurrencyPipe],
@@ -11,5 +11,6 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
   templateUrl: './recent-transactions.html',
 })
 export class RecentTransactions {
-  readonly transactions = transactionsData;
+  readonly categories = transactionCategories;
+  readonly transactionsList = transactions.slice(0, 6);
 }

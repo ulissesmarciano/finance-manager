@@ -6,12 +6,12 @@
     <div class="absolute -bottom-20 right-24 size-44 rounded-full bg-primary-foreground/5"></div>
     <p class="text-12 text-primary-foreground opacity-80">Patrimônio total</p>
     <p class="mt-1 text-36 font-bold text-primary-foreground tracking-tight leading-none">
-      R$ 47.091,47
+      {{ summaryValue() }}
     </p>
     <div class="flex flex-wrap items-center gap-6 mt-6">
-      <app-metric label="Saldo investido" value="R$ 15.000,00" />
-      <app-metric label="Saldo líquido" value="R$ 25.000,00" />
-      <app-metric label="Crescimento vs julho" value="+6.4%" />
+      @for (metric of summaryMetrics(); track metric.label) {
+        <app-metric [label]="metric.label" [value]="metric.value" />
+      }
     </div>
   </div>
 } @else if (type() === 'period') {
