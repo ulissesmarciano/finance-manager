@@ -10,6 +10,7 @@ describe('routes', () => {
       'transactions',
       'cards-accounts',
       'targets-quotes',
+      'assistant',
       'configuration',
     ]);
   });
