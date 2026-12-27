@@ -9,7 +9,7 @@
     ></div>
 
     <aside
-      class="absolute inset-y-0 right-0 z-50 h-full w-full overflow-y-auto border-l bg-background p-5 shadow-lg sm:max-w-lg"
+      class="absolute inset-y-0 right-0 z-50 h-full w-full overflow-y-auto border-l bg-background shadow-lg sm:max-w-lg"
     >
       <div class="relative flex">
         @if (drawerTitle()) {
@@ -17,7 +17,7 @@
             title="{{ drawerTitle() }}"
             subtitle="{{ drawerSubtitle() }}"
             size="ml"
-            class="flex-1"
+            class="flex-1 p-5"
           ></app-titles-component>
         }
         <app-button
@@ -27,7 +27,7 @@
           (clicked)="closeDrawer()"
         ></app-button>
       </div>
-      <div class="mt-5">
+      <div>
         <ng-content></ng-content>
       </div>
     </aside>

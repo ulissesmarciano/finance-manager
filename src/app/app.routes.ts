@@ -60,6 +60,17 @@ export const routes: Routes = [
           import('./screens/targets-quotes/targets-quotes').then((m) => m.TargetsQuotes),
       },
       {
+        path: 'assistant',
+        data: {
+          header: {
+            title: 'Assistente IA',
+            subtitle: 'Descreva o que aconteceu e revise antes de salvar',
+          },
+        },
+        loadComponent: () =>
+          import('./screens/ia-assistant/ia-assistant').then((m) => m.IaAssistant),
+      },
+      {
         path: 'configuration',
         data: {
           header: {

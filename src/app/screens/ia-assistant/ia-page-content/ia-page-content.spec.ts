@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IaDrawerContent } from './ia-drawer-content';
 import { provideRouter } from '@angular/router';
+import { IaPageContent } from './ia-page-content';
 
-describe('IaDrawerContent', () => {
-  let component: IaDrawerContent;
-  let fixture: ComponentFixture<IaDrawerContent>;
+describe('IaPageContent', () => {
+  let component: IaPageContent;
+  let fixture: ComponentFixture<IaPageContent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IaDrawerContent],
+      imports: [IaPageContent],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(IaDrawerContent);
+    fixture = TestBed.createComponent(IaPageContent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
@@ -52,5 +52,38 @@ describe('IaDrawerContent', () => {
     textarea.dispatchEvent(new Event('input'));
 
     expect(component.prompt()).toBe('Texto digitado manualmente');
+  });
+
+  it('should ignore suggestion clicks whose current target is not a button', () => {
+    component.prompt.set('Texto existente');
+    const element = document.createElement('div');
+    element.addEventListener('click', (event) => component.useSuggestion(event));
+
+    element.click();
+
+    expect(component.prompt()).toBe('Texto existente');
+  });
+
+  it('should set an empty prompt when the suggestion button has no text content', () => {
+    const button = document.createElement('button');
+    Object.defineProperty(button, 'textContent', {
+      configurable: true,
+      get: () => null,
+    });
+    button.addEventListener('click', (event) => component.useSuggestion(event));
+
+    button.click();
+
+    expect(component.prompt()).toBe('');
+  });
+
+  it('should ignore input events whose target is not a textarea', () => {
+    component.prompt.set('Texto existente');
+    const element = document.createElement('div');
+    element.addEventListener('input', (event) => component.updatePrompt(event));
+
+    element.dispatchEvent(new Event('input'));
+
+    expect(component.prompt()).toBe('Texto existente');
   });
 });
