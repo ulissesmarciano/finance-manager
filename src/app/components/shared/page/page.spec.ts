@@ -1,7 +1,14 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
 import { Page } from './page';
+
+@Component({
+  standalone: true,
+  template: '',
+})
+class AssistantRoute {}
 
 describe('Page', () => {
   let component: Page;
@@ -23,7 +30,7 @@ describe('Page', () => {
 
     await TestBed.configureTestingModule({
       imports: [Page],
-      providers: [provideRouter([])],
+      providers: [provideRouter([{ path: 'assistant', component: AssistantRoute }])],
     }).compileComponents();
   });
 
@@ -96,5 +103,19 @@ describe('Page', () => {
     component.onDrawerClosed();
 
     expect(component.iaDrawerState.isOpen()).toBe(false);
+  });
+
+  it('should hide the assistant button after navigating to the assistant route', async () => {
+    const fixture = TestBed.createComponent(Page);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    await TestBed.inject(Router).navigateByUrl('/assistant');
+    fixture.detectChanges();
+
+    expect(component.isAssistantRoute()).toBe(true);
+    expect(
+      fixture.nativeElement.querySelector('app-button[aria-label="Abrir assistente IA"]'),
+    ).toBeNull();
   });
 });

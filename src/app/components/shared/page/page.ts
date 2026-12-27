@@ -31,12 +31,8 @@ export class Page {
     this.destroyRef.onDestroy(() => {
       mediaQuery.removeEventListener('change', update);
     });
-  }
 
-  onDrawerClosed(): void {
-    this.iaDrawerState.close();
-
-    const updateRoute = (url: string) => {
+    const updateAssistantRoute = (url: string) => {
       const primaryPath = this.router
         .parseUrl(url)
         .root.children['primary']?.segments.map((segment) => segment.path)
@@ -45,14 +41,18 @@ export class Page {
       this.isAssistantRoute.set(primaryPath === 'assistant');
     };
 
-    updateRoute(this.router.url);
+    updateAssistantRoute(this.router.url);
 
     const routerEvents = this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        updateRoute(event.urlAfterRedirects);
+        updateAssistantRoute(event.urlAfterRedirects);
       }
     });
 
     this.destroyRef.onDestroy(() => routerEvents.unsubscribe());
+  }
+
+  onDrawerClosed(): void {
+    this.iaDrawerState.close();
   }
 }
