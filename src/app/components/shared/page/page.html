@@ -28,20 +28,22 @@
     >
       Conversar com o assistente IA
     </span>
-    <app-button
-      class="[&>button]:rounded-full [&>button]:py-4"
-      icon="smart_toy"
-      [label]="isMd() ? 'Assistente IA' : ''"
-      aria-label="Abrir assistente IA"
-      (clicked)="iaDrawerState.open()"
-    ></app-button>
+    @if (!isAssistantRoute()) {
+      <app-button
+        class="[&>button]:rounded-full [&>button]:py-4"
+        icon="smart_toy"
+        [label]="isMd() ? 'Assistente IA' : ''"
+        aria-label="Abrir assistente IA"
+        (clicked)="iaDrawerState.open()"
+      ></app-button>
+    }
     <app-drawer
       [isOpen]="iaDrawerState.isOpen()"
       [drawerTitle]="'Assistente IA'"
       [drawerSubtitle]="'Descreva o que aconteceu e revise antes de salvar'"
       (closedDrawer)="onDrawerClosed()"
     >
-      <app-ia-drawer-content></app-ia-drawer-content>
+      <app-ia-page-content></app-ia-page-content>
     </app-drawer>
   </div>
 </div>

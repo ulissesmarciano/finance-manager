@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IaDrawerContent } from './ia-drawer-content';
 import { provideRouter } from '@angular/router';
+import { IaPageContent } from './ia-page-content';
 
-describe('IaDrawerContent', () => {
-  let component: IaDrawerContent;
-  let fixture: ComponentFixture<IaDrawerContent>;
+describe('IaPageContent', () => {
+  let component: IaPageContent;
+  let fixture: ComponentFixture<IaPageContent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IaDrawerContent],
+      imports: [IaPageContent],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(IaDrawerContent);
+    fixture = TestBed.createComponent(IaPageContent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
-import { Button } from '../../button/button';
-import { TitlesComponent } from '../../titles-component/titles-component';
-import { CustomIcon } from '../../custom-icon/custom-icon';
+import { Button } from '../../../components/shared/button/button';
+import { TitlesComponent } from '../../../components/shared/titles-component/titles-component';
+import { CustomIcon } from '../../../components/shared/custom-icon/custom-icon';
 
 @Component({
   imports: [Button, TitlesComponent, CustomIcon],
-  selector: 'app-ia-drawer-content',
-  templateUrl: './ia-drawer-content.html',
+  selector: 'app-ia-page-content',
+  templateUrl: './ia-page-content.html',
 })
-export class IaDrawerContent {
+export class IaPageContent {
   prompt = signal('');
 
   useSuggestion(event: MouseEvent): void {

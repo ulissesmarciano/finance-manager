@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { IaPageContent } from './ia-page-content/ia-page-content';
 
 @Component({
-  imports: [],
+  imports: [IaPageContent],
   selector: 'app-ia-assistant',
   templateUrl: './ia-assistant.html',
 })
