@@ -1,6 +1,11 @@
 <div class="grid py-5 px-6 gap-5">
   <section class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-    <app-card-component class="min-w-0 lg:col-span-2" [type]="'summary'"></app-card-component>
+    <app-card-component
+      class="min-w-0 lg:col-span-2"
+      type="summary"
+      [summaryValue]="formatCurrency(accountSummary.total)"
+      [summaryMetrics]="accountSummaryMetrics"
+    ></app-card-component>
     <app-card-component class="min-w-0" [type]="'period'"></app-card-component>
   </section>
   <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -9,29 +14,31 @@
       topIcon="north_east"
       topIconVariant="success"
       metricLabel="Receitas totais"
-      value="R$ 10.670,00"
-      foot="6 entradas de receita neste mês"
-      metricChipIcon="north_east"
+      [value]="formatCurrency(monthlySummary.current.income)"
+      [foot]="incomeFoot"
+      [metricChipIcon]="getTrendIcon(monthlySummary.incomeChangePercent)"
       metricChipType="metricChipComponent"
-      metricChipValue="7,8%"
+      [metricChipValue]="incomeChangeValue"
     ></app-card-component>
     <app-card-component
       type="metrics"
       topIcon="south_east"
       topIconVariant="destructive"
       metricLabel="Despesas totais"
-      value="R$ 6.870,00"
-      foot="18 lançamentos de despesa neste mês"
-      metricChipIcon="south_east"
+      [value]="formatCurrency(monthlySummary.current.expenses)"
+      [foot]="expensesFoot"
+      [metricChipIcon]="getTrendIcon(monthlySummary.expensesChangePercent)"
       metricChipType="metricChipComponent"
-      metricChipValue="5,2%"
+      [metricChipValue]="expensesChangeValue"
     ></app-card-component>
     <app-card-component
       type="metrics"
       topIcon="compare_arrows"
       metricLabel="Divisão por natureza da despesa"
-      value="81% / 19%"
-      [versusPercentage]="81"
+      [value]="
+        expenseNatureBreakdown.fixedPercent + '% / ' + expenseNatureBreakdown.variablePercent + '%'
+      "
+      [versusPercentage]="expenseNatureBreakdown.fixedPercent"
       barType="versus-bar"
       metricChipIcon="south_east"
       metricChipType="metricChipComponent"
@@ -41,11 +48,11 @@
       topIcon="savings"
       topIconVariant="accent"
       metricLabel="Taxa de economia mensal"
-      value="35.6%"
-      foot="R$ 3.800,00 economizados em agosto"
-      metricChipIcon="north_east"
+      [value]="savingsRateValue"
+      [foot]="savingsFoot"
+      [metricChipIcon]="getTrendIcon(monthlySummary.savingsRateChangePoints)"
       metricChipType="metricChipComponent"
-      metricChipValue="2,1 pts"
+      [metricChipValue]="savingsRateChangeValue"
     ></app-card-component>
   </section>
   <section class="grid grid-cols-1 gap-5 xl:grid-cols-5">
@@ -56,40 +63,15 @@
       chartTitle="Receitas x despesas"
       chartSubtitle="Últimos 6 meses"
       [chartOptions]="monthlyChartOptions"
-      [chartData]="{
-        labels: monthlyLabels,
-        datasets: [
-          {
-            label: 'Receitas',
-            data: [9200, 8800, 9700, 10200, 9900, 10600],
-            backgroundColor: '#03A9F4',
-          },
-          {
-            label: 'Despesas',
-            data: [6100, 6500, 5900, 7100, 6400, 6800],
-            backgroundColor: '#F59E0B',
-          },
-        ],
-      }"
+      [chartData]="monthlyChartData"
     ></app-card-component>
     <app-card-component
       class="xl:col-span-2"
       type="donut-chart"
       chartTitle="Despesas por categoria"
-      chartSubtitle="Agosto de 2026"
+      [chartSubtitle]="categoryChartSubtitle"
       [donutChartOptions]="categoryChartOptions"
-      [donutChartData]="{
-        labels: ['Moradia', 'Alimentação', 'Transporte', 'Lazer'],
-        datasets: [
-          {
-            data: [42, 30, 18, 10],
-            backgroundColor: ['#03A9F4', '#F59E0B', '#24B47E', '#9B5DE5'],
-            borderColor: '#FFFFFF',
-            borderWidth: 1,
-            spacing: 4,
-          },
-        ],
-      }"
+      [donutChartData]="categoryChartData"
     ></app-card-component>
   </section>
   <section class="min-w-0">

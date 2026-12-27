@@ -27,7 +27,7 @@
       </thead>
 
       <tbody>
-        @for (transaction of transactions; track transaction.id) {
+        @for (transaction of transactionsList; track transaction.id) {
           <tr class="border-b border-border last:border-0">
             <td class="px-6 py-4">
               <div class="flex items-center gap-3">
@@ -36,7 +36,7 @@
                     fontSet="material-icons-outlined"
                     class="text-center size-5-sm! text-18!"
                   >
-                    {{ transaction.icon }}
+                    {{ categories[transaction.categoryId].icon }}
                   </mat-icon>
                 </span>
 
@@ -45,7 +45,7 @@
                     {{ transaction.description }}
                   </p>
                   <p class="text-12 text-muted-foreground">
-                    {{ transaction.category }}
+                    {{ categories[transaction.categoryId].name }}
                   </p>
                 </div>
               </div>
@@ -60,10 +60,10 @@
             <td class="px-6 py-4">
               <span
                 class="rounded-full px-3-sm py-1 text-12 font-semibold"
-                [class.bg-success-soft]="transaction.status === 'Pago'"
-                [class.text-success]="transaction.status === 'Pago'"
-                [class.bg-accent-soft]="transaction.status === 'Pendente'"
-                [class.text-accent]="transaction.status === 'Pendente'"
+                [class.bg-success-soft]="transaction.status === 'paid'"
+                [class.text-success]="transaction.status === 'paid'"
+                [class.bg-accent-soft]="transaction.status === 'pending'"
+                [class.text-accent]="transaction.status === 'pending'"
               >
                 {{ transaction.status }}
               </span>

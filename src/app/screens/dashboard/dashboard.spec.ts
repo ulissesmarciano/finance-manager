@@ -43,4 +43,29 @@ describe('Dashboard', () => {
     expect(callback).toBeDefined();
     expect(Reflect.apply(callback!, undefined, [3000, 0, []])).toBe('3k');
   });
+
+  it('should format monthly dashboard summaries from mock data', () => {
+    expect(component.incomeFoot).toContain('a mais que Jul');
+    expect(component.expensesFoot).toContain('a mais que Jul');
+    expect(component.savingsFoot).toContain('3.800,00');
+    expect(component.savingsRateValue).toBe('35,6%');
+    expect(component.savingsRateChangeValue).toBe('1,1 pts');
+    expect(component.categoryChartSubtitle).toBe('Agosto de 2026');
+  });
+
+  it('should handle positive, negative, and unavailable trend values', () => {
+    expect(component.formatTrendValue(-7.8)).toBe('7,8%');
+    expect(component.formatTrendValue(null)).toBe('—');
+    expect(component.formatPointChange(-2.1)).toBe('2,1 pts');
+    expect(component.formatPointChange(null)).toBe('— pts');
+    expect(component.formatSavingsRate(35.6)).toBe('35,6%');
+    expect(component.formatSavingsRate(null)).toBe('—');
+
+    expect(component.getTrendIcon(0)).toBe('north_east');
+    expect(component.getTrendIcon(-1)).toBe('south_east');
+    expect(component.getTrendIcon(null)).toBeNull();
+
+    expect(component.formatDifference(-1234.5, 'Jul')).toContain('a menos que Jul');
+    expect(component.formatDifference(1234.5, 'Jul')).toContain('a mais que Jul');
+  });
 });
