@@ -4,7 +4,7 @@ import {
   type TransactionFiltersState,
 } from './transaction-filters/transaction-filters';
 import { TransactionsTable } from './transactions-table/transactions-table';
-import { TRANSACTIONS, type Transaction } from './transactions-data';
+import { transactions as seedTransactions, type Transaction } from '../../../data/finance';
 import { Modal } from '../../components/shared/modal/modal';
 import { TransactionModalForm } from './transaction-modal-form/transaction-modal-form';
 import { TransactionModalState } from './transaction-modal-state';
@@ -28,7 +28,7 @@ import { EmptyState } from '../../components/shared/empty-state/empty-state';
 export class Transactions {
   readonly transactionModalState = inject(TransactionModalState);
   @ViewChild(TransactionFilters) private transactionFilters!: TransactionFilters;
-  private transactions: Transaction[] = [...TRANSACTIONS];
+  private transactions: Transaction[] = [...seedTransactions];
   hasTransactions = signal(this.transactions.length > 0);
   private activeFilters: TransactionFiltersState = {
     type: 'all',
@@ -118,7 +118,7 @@ export class Transactions {
           this.activeFilters.nature === 'all' || transaction.nature === this.activeFilters.nature;
         const matchesPaymentMethod =
           this.activeFilters.paymentMethod === 'all' ||
-          transaction.paymentMethod === this.activeFilters.paymentMethod;
+          transaction.method === this.activeFilters.paymentMethod;
         const transactionDate = transaction.date;
         const matchesStartDate =
           !this.activeFilters.startDate ||

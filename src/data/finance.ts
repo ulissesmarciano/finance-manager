@@ -1,7 +1,7 @@
-export type TxType = 'income' | 'expense';
-export type TxNature = 'fixed' | 'volatile';
-export type TxStatus = 'paid' | 'pending';
-export type PaymentMethod = 'Pix' | 'Cartão de Crédito' | 'Poupança';
+export type TransactionType = 'income' | 'expense';
+export type TransactionNature = 'fixed' | 'volatile';
+export type TransactionStatus = 'paid' | 'pending';
+export type PaymentMethod = 'pix' | 'credit_card' | 'debit_card' | 'cash' | 'savings';
 
 export const categories = {
   salary: { name: 'Salário', icon: 'account_balance_wallet' },
@@ -15,14 +15,17 @@ export const categories = {
 
 export type CategoryId = keyof typeof categories;
 
+export const isCategoryId = (value: string): value is CategoryId =>
+  Object.prototype.hasOwnProperty.call(categories, value);
+
 export interface Transaction {
   id: string;
   date: string;
   description: string;
   categoryId: CategoryId;
-  type: TxType;
-  nature: TxNature;
-  status: TxStatus;
+  type: TransactionType;
+  nature: TransactionNature;
+  status: TransactionStatus;
   method: PaymentMethod;
   amount: number;
 }
@@ -61,7 +64,7 @@ export const transactions: Transaction[] = [
     type: 'income',
     nature: 'fixed',
     status: 'paid',
-    method: 'Poupança',
+    method: 'savings',
     amount: 8600,
   },
   {
@@ -72,7 +75,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'fixed',
     status: 'paid',
-    method: 'Pix',
+    method: 'pix',
     amount: 2150,
   },
   {
@@ -83,7 +86,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'volatile',
     status: 'paid',
-    method: 'Cartão de Crédito',
+    method: 'credit_card',
     amount: 312.4,
   },
   {
@@ -94,7 +97,7 @@ export const transactions: Transaction[] = [
     type: 'income',
     nature: 'volatile',
     status: 'pending',
-    method: 'Pix',
+    method: 'pix',
     amount: 1450,
   },
   {
@@ -105,7 +108,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'fixed',
     status: 'paid',
-    method: 'Cartão de Crédito',
+    method: 'credit_card',
     amount: 96,
   },
   {
@@ -116,7 +119,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'volatile',
     status: 'paid',
-    method: 'Cartão de Crédito',
+    method: 'credit_card',
     amount: 128.9,
   },
   {
@@ -127,7 +130,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'fixed',
     status: 'pending',
-    method: 'Poupança',
+    method: 'savings',
     amount: 410,
   },
   {
@@ -138,7 +141,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'volatile',
     status: 'paid',
-    method: 'Pix',
+    method: 'pix',
     amount: 87.3,
   },
   {
@@ -149,7 +152,7 @@ export const transactions: Transaction[] = [
     type: 'income',
     nature: 'volatile',
     status: 'paid',
-    method: 'Poupança',
+    method: 'savings',
     amount: 620,
   },
   {
@@ -160,7 +163,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'fixed',
     status: 'paid',
-    method: 'Cartão de Crédito',
+    method: 'credit_card',
     amount: 44.9,
   },
   {
@@ -171,7 +174,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'volatile',
     status: 'pending',
-    method: 'Cartão de Crédito',
+    method: 'credit_card',
     amount: 176.2,
   },
   {
@@ -182,7 +185,7 @@ export const transactions: Transaction[] = [
     type: 'expense',
     nature: 'fixed',
     status: 'paid',
-    method: 'Pix',
+    method: 'pix',
     amount: 238,
   },
 ];
