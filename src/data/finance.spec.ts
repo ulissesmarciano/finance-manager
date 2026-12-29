@@ -3,9 +3,22 @@ import {
   getAccountBalanceSummary,
   getExpenseNatureBreakdown,
   getLatestMonthlySummary,
+  getTransactionNatureLabel,
+  getTransactionStatusLabel,
+  transactions,
 } from './finance';
 
 describe('finance mock aggregations', () => {
+  it('uses the central transaction model with positive amounts and canonical labels', () => {
+    expect(transactions.every((transaction) => transaction.amount > 0)).toBe(true);
+    expect(transactions.some((transaction) => transaction.type === 'income')).toBe(true);
+    expect(transactions.some((transaction) => transaction.type === 'expense')).toBe(true);
+    expect(getTransactionNatureLabel('fixed')).toBe('Fixa');
+    expect(getTransactionNatureLabel('volatile')).toBe('Variável');
+    expect(getTransactionStatusLabel('paid')).toBe('Pago');
+    expect(getTransactionStatusLabel('pending')).toBe('Pendente');
+  });
+
   it('sums account balances into total, invested, and available amounts', () => {
     expect(getAccountBalanceSummary()).toEqual({
       total: 47091.47,
