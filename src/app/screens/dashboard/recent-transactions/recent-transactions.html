@@ -53,7 +53,7 @@
 
             <td class="px-6 py-4">
               <span class="rounded-full bg-muted text-muted-foreground px-3-sm py-1 text-12">
-                {{ transaction.nature }}
+                {{ getTransactionNatureLabel(transaction.nature) }}
               </span>
             </td>
 
@@ -65,7 +65,7 @@
                 [class.bg-accent-soft]="transaction.status === 'pending'"
                 [class.text-accent]="transaction.status === 'pending'"
               >
-                {{ transaction.status }}
+                {{ getTransactionStatusLabel(transaction.status) }}
               </span>
             </td>
 
@@ -75,9 +75,9 @@
 
             <td
               class="whitespace-nowrap px-6 py-4 text-right font-semibold text-14"
-              [class.text-emerald-600]="transaction.amount > 0"
+              [class.text-emerald-600]="transaction.type === 'income'"
             >
-              {{ transaction.amount > 0 ? '+' : ''
+              {{ transaction.type === 'income' ? '+' : '-'
               }}{{ transaction.amount | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
             </td>
           </tr>

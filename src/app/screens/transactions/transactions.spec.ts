@@ -193,6 +193,32 @@ describe('Transactions', () => {
     expect(component.filteredTransactions()).toEqual([]);
   });
 
+  it('should filter transactions by date range', () => {
+    seedTransaction();
+
+    component.onFiltersChange({
+      type: 'all',
+      nature: 'all',
+      paymentMethod: 'all',
+      startDate: new Date(2026, 7, 20),
+      endDate: new Date(2026, 7, 22),
+    });
+
+    expect(component.filteredTransactions().map((transaction) => transaction.id)).toContain(
+      testTransaction.id,
+    );
+
+    component.onFiltersChange({
+      type: 'all',
+      nature: 'all',
+      paymentMethod: 'all',
+      startDate: new Date(2026, 8, 1),
+      endDate: new Date(2026, 8, 30),
+    });
+
+    expect(component.filteredTransactions()).toEqual([]);
+  });
+
   it('should add a newly created transaction to the table', () => {
     component.onTransactionCreated({
       id: 'tx-new',

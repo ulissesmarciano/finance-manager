@@ -3,7 +3,12 @@ import { TitlesComponent } from '../../../components/shared/titles-component/tit
 import { Link } from '../../../components/shared/link/link';
 import { MatIcon } from '@angular/material/icon';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { categories as transactionCategories, transactions } from '../../../../data/finance';
+import {
+  categories as transactionCategories,
+  getTransactionNatureLabel,
+  getTransactionStatusLabel,
+  transactions,
+} from '../../../../data/finance';
 
 @Component({
   imports: [TitlesComponent, Link, MatIcon, DatePipe, CurrencyPipe],
@@ -13,4 +18,6 @@ import { categories as transactionCategories, transactions } from '../../../../d
 export class RecentTransactions {
   readonly categories = transactionCategories;
   readonly transactionsList = transactions.slice(0, 6);
+  readonly getTransactionNatureLabel = getTransactionNatureLabel;
+  readonly getTransactionStatusLabel = getTransactionStatusLabel;
 }

@@ -28,7 +28,9 @@ describe('TransactionFilters', () => {
 
     component.selectType('income');
 
-    expect(emitted).toEqual([{ type: 'income', nature: 'all', paymentMethod: 'all' }]);
+    expect(emitted).toEqual([
+      { type: 'income', nature: 'all', paymentMethod: 'all', startDate: null, endDate: null },
+    ]);
   });
 
   it('should emit the selected nature', () => {
@@ -37,7 +39,9 @@ describe('TransactionFilters', () => {
 
     component.selectNature('Fixa');
 
-    expect(emitted).toEqual([{ type: 'all', nature: 'Fixa', paymentMethod: 'all' }]);
+    expect(emitted).toEqual([
+      { type: 'all', nature: 'Fixa', paymentMethod: 'all', startDate: null, endDate: null },
+    ]);
   });
 
   it('should emit the selected payment method', () => {
@@ -46,7 +50,21 @@ describe('TransactionFilters', () => {
 
     component.selectPaymentMethod('pix');
 
-    expect(emitted).toEqual([{ type: 'all', nature: 'all', paymentMethod: 'pix' }]);
+    expect(emitted).toEqual([
+      { type: 'all', nature: 'all', paymentMethod: 'pix', startDate: null, endDate: null },
+    ]);
+  });
+
+  it('should emit the selected date range', () => {
+    const emitted: TransactionFiltersState[] = [];
+    component.filtersChange.subscribe((filters) => emitted.push(filters));
+    const startDate = new Date(2026, 7, 20);
+    const endDate = new Date(2026, 7, 22);
+
+    component.onDateRangeChange({ startDate, endDate });
+
+    expect(emitted.at(-1)?.startDate).toBe(startDate);
+    expect(emitted.at(-1)?.endDate).toBe(endDate);
   });
 
   it('should clear all selected filters', () => {
@@ -61,6 +79,12 @@ describe('TransactionFilters', () => {
     expect(component.selectedType).toBe('all');
     expect(component.selectedNature).toBe('all');
     expect(component.selectedPaymentMethod).toBe('all');
-    expect(emitted.at(-1)).toEqual({ type: 'all', nature: 'all', paymentMethod: 'all' });
+    expect(emitted.at(-1)).toEqual({
+      type: 'all',
+      nature: 'all',
+      paymentMethod: 'all',
+      startDate: null,
+      endDate: null,
+    });
   });
 });

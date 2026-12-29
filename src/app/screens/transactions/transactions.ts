@@ -34,8 +34,10 @@ export class Transactions {
     type: 'all',
     nature: 'all',
     paymentMethod: 'all',
+    startDate: null,
+    endDate: null,
   };
-  filteredTransactions = signal<Transaction[]>([...TRANSACTIONS]);
+  filteredTransactions = signal<Transaction[]>([...this.transactions]);
   editingTransaction: Transaction | null = null;
 
   onFiltersChange(filters: TransactionFiltersState): void {
@@ -117,9 +119,25 @@ export class Transactions {
         const matchesPaymentMethod =
           this.activeFilters.paymentMethod === 'all' ||
           transaction.paymentMethod === this.activeFilters.paymentMethod;
+        const transactionDate = transaction.date;
+        const matchesStartDate =
+          !this.activeFilters.startDate ||
+          transactionDate >= this.toDateKey(this.activeFilters.startDate);
+        const matchesEndDate =
+          !this.activeFilters.endDate ||
+          transactionDate <= this.toDateKey(this.activeFilters.endDate);
 
-        return matchesType && matchesNature && matchesPaymentMethod;
+        return (
+          matchesType && matchesNature && matchesPaymentMethod && matchesStartDate && matchesEndDate
+        );
       }),
     );
+  }
+
+  private toDateKey(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 }

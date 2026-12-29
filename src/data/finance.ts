@@ -46,6 +46,12 @@ export const formatDate = (iso: string) =>
     new Date(`${iso}T12:00:00`),
   );
 
+export const getTransactionNatureLabel = (nature: string): string =>
+  ({ fixed: 'Fixa', volatile: 'Variável' })[nature] ?? nature;
+
+export const getTransactionStatusLabel = (status: string): string =>
+  ({ paid: 'Pago', pending: 'Pendente' })[status] ?? status;
+
 export const transactions: Transaction[] = [
   {
     id: 't1',

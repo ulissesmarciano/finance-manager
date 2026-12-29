@@ -1,4 +1,4 @@
-import transactionsData from './data/recent-transactions.json';
+import { categories, transactions as centralTransactions } from '../../../data/finance';
 
 export type TransactionType = 'income' | 'expense';
 export type TransactionNature = 'Fixa' | 'Variável';
@@ -17,4 +17,23 @@ export interface Transaction {
   amount: number;
 }
 
-export const TRANSACTIONS = transactionsData as Transaction[];
+const paymentMethodByLabel: Record<string, string> = {
+  Pix: 'pix',
+  'Cartão de Crédito': 'credit_card',
+  'Cartão de Débito': 'debit_card',
+  Dinheiro: 'cash',
+  Poupança: 'savings',
+};
+
+export const TRANSACTIONS: Transaction[] = centralTransactions.map((transaction) => ({
+  id: transaction.id,
+  icon: categories[transaction.categoryId].icon,
+  description: transaction.description,
+  category: categories[transaction.categoryId].name,
+  type: transaction.type,
+  nature: transaction.nature === 'fixed' ? 'Fixa' : 'Variável',
+  paymentMethod: paymentMethodByLabel[transaction.method] ?? transaction.method,
+  status: transaction.status === 'paid' ? 'Pago' : 'Pendente',
+  date: transaction.date,
+  amount: Math.abs(transaction.amount),
+}));

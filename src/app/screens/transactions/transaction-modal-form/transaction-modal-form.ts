@@ -169,7 +169,7 @@ export class TransactionModalForm {
           nature: values.nature,
           paymentMethod: values.paymentMethod,
           date: values.date,
-          amount: values.type === 'income' ? amount : -amount,
+          amount,
         }
       : {
           id: `tx-${Date.now()}-${crypto.randomUUID()}`,
@@ -181,7 +181,7 @@ export class TransactionModalForm {
           paymentMethod: values.paymentMethod,
           status: 'Pendente',
           date: values.date,
-          amount: values.type === 'income' ? amount : -amount,
+          amount,
         };
 
     if (existing) {
