@@ -37,10 +37,10 @@ describe('TransactionFilters', () => {
     const emitted: TransactionFiltersState[] = [];
     component.filtersChange.subscribe((filters) => emitted.push(filters));
 
-    component.selectNature('Fixa');
+    component.selectNature('fixed');
 
     expect(emitted).toEqual([
-      { type: 'all', nature: 'Fixa', paymentMethod: 'all', startDate: null, endDate: null },
+      { type: 'all', nature: 'fixed', paymentMethod: 'all', startDate: null, endDate: null },
     ]);
   });
 
@@ -72,7 +72,7 @@ describe('TransactionFilters', () => {
     component.filtersChange.subscribe((filters) => emitted.push(filters));
 
     component.selectType('income');
-    component.selectNature('Fixa');
+    component.selectNature('fixed');
     component.selectPaymentMethod('pix');
     component.clearFilters();
 

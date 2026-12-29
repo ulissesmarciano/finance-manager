@@ -38,10 +38,10 @@ describe('TransactionModalForm', () => {
       description: 'Salário',
       amount: '1250.50',
       date: '2026-10-22',
-      category: 'wage',
-      paymentMethod: 'pix',
+      category: 'salary',
+      method: 'pix',
       type: 'income',
-      nature: 'Variável',
+      nature: 'volatile',
     });
 
     component.onSubmit();
@@ -50,27 +50,27 @@ describe('TransactionModalForm', () => {
       expect.objectContaining({
         description: 'Salário',
         amount: 1250.5,
-        category: 'Salário',
+        categoryId: 'salary',
         type: 'income',
-        nature: 'Variável',
-        paymentMethod: 'pix',
-        status: 'Pendente',
+        nature: 'volatile',
+        method: 'pix',
+        status: 'pending',
       }),
     );
     expect(savedSpy).toHaveBeenCalledOnce();
     expect(component.form.controls.description.value).toBe('');
   });
 
-  it('should create an expense with a negative amount and reset the form', () => {
+  it('should create an expense with a positive amount and reset the form', () => {
     const createdSpy = vi.spyOn(component.transactionCreated, 'emit');
     component.form.setValue({
       description: 'Aluguel',
       amount: '1500',
       date: '2026-10-22',
-      category: 'home',
-      paymentMethod: 'debit_card',
+      category: 'housing',
+      method: 'debit_card',
       type: 'expense',
-      nature: 'Fixa',
+      nature: 'fixed',
     });
 
     component.onSubmit();
@@ -78,37 +78,36 @@ describe('TransactionModalForm', () => {
     expect(createdSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         description: 'Aluguel',
-        amount: -1500,
-        category: 'Moradia',
+        amount: 1500,
+        categoryId: 'housing',
         type: 'expense',
-        nature: 'Fixa',
-        paymentMethod: 'debit_card',
-        status: 'Pendente',
+        nature: 'fixed',
+        method: 'debit_card',
+        status: 'pending',
       }),
     );
     expect(component.form.getRawValue()).toEqual({
       description: '',
       amount: '',
       date: expect.any(String),
-      category: 'home',
-      paymentMethod: 'pix',
+      category: 'housing',
+      method: 'pix',
       type: 'expense',
-      nature: 'Fixa',
+      nature: 'fixed',
     });
   });
 
   it('should update an existing transaction while preserving its other fields', () => {
     const existingTransaction = {
       id: 'tx-existing',
-      icon: 'home',
       description: 'Aluguel',
-      category: 'Moradia',
+      categoryId: 'housing',
       type: 'expense' as const,
-      nature: 'Fixa' as const,
-      paymentMethod: 'pix' as const,
-      status: 'Pago' as const,
+      nature: 'fixed' as const,
+      method: 'pix' as const,
+      status: 'paid' as const,
       date: '2026-10-01',
-      amount: -1500,
+      amount: 1500,
     };
     fixture.componentRef.setInput('transactionToEdit', existingTransaction);
     fixture.detectChanges();
@@ -124,20 +123,19 @@ describe('TransactionModalForm', () => {
     expect(updatedSpy).toHaveBeenCalledWith({
       ...existingTransaction,
       description: 'Aluguel atualizado',
-      amount: -1600,
+      amount: 1600,
     });
   });
 
   it('should keep the positive amount when updating an existing income', () => {
     const existingTransaction = {
       id: 'tx-income',
-      icon: 'account_balance_wallet',
       description: 'Salário',
-      category: 'Salário',
+      categoryId: 'salary',
       type: 'income' as const,
-      nature: 'Fixa' as const,
-      paymentMethod: 'pix' as const,
-      status: 'Pago' as const,
+      nature: 'fixed' as const,
+      method: 'pix' as const,
+      status: 'paid' as const,
       date: '2026-10-01',
       amount: 1250,
     };
@@ -159,16 +157,15 @@ describe('TransactionModalForm', () => {
     });
   });
 
-  it('should keep an unknown category when editing a transaction', () => {
+  it('should populate the form from a transaction using the central model', () => {
     const transaction = {
       id: 'tx-freelance',
-      icon: 'account_balance_wallet',
       description: 'Trabalho freelance',
-      category: 'Freelance',
+      categoryId: 'freelance',
       type: 'income' as const,
-      nature: 'Variável' as const,
-      paymentMethod: 'pix' as const,
-      status: 'Pago' as const,
+      nature: 'volatile' as const,
+      method: 'pix' as const,
+      status: 'paid' as const,
       date: '2026-10-20',
       amount: 500,
     };
@@ -176,19 +173,17 @@ describe('TransactionModalForm', () => {
     fixture.componentRef.setInput('transactionToEdit', transaction);
     fixture.detectChanges();
 
-    expect(component.form.controls.category.value).toBe('Freelance');
-    expect(component.categoryOptions).toContainEqual({
-      value: 'Freelance',
-      label: 'Freelance',
-    });
+    expect(component.form.controls.category.value).toBe('freelance');
+    expect(component.form.controls.method.value).toBe('pix');
+    expect(component.form.controls.nature.value).toBe('volatile');
   });
 
   it('should select transaction type and nature', () => {
     component.selectType('income');
-    component.selectNature('Variável');
+    component.selectNature('volatile');
 
     expect(component.form.controls.type.value).toBe('income');
-    expect(component.form.controls.nature.value).toBe('Variável');
+    expect(component.form.controls.nature.value).toBe('volatile');
   });
 
   it('should report only touched controls as having errors', () => {
@@ -233,9 +228,9 @@ describe('TransactionModalForm', () => {
       amount: '1250.50',
       date: '2026-10-22',
       category: 'unknown-category',
-      paymentMethod: 'pix',
+      method: 'pix',
       type: 'income',
-      nature: 'Variável',
+      nature: 'volatile',
     });
 
     component.onSubmit();

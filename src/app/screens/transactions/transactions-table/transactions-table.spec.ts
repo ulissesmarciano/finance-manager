@@ -3,34 +3,32 @@ import { TransactionsTable } from './transactions-table';
 import { provideRouter } from '@angular/router';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
-import type { Transaction } from '../transactions-data';
+import type { Transaction } from '../../../../data/finance';
 
 registerLocaleData(localePt, 'pt-BR');
 
 const testTransactions: Transaction[] = [
   {
     id: 'tx-credit-card',
-    icon: 'shopping_cart',
     description: 'Compra no cartão',
-    category: 'Lazer',
+    categoryId: 'leisure',
     type: 'expense',
-    nature: 'Variável',
-    paymentMethod: 'credit_card',
-    status: 'Pago',
+    nature: 'volatile',
+    method: 'credit_card',
+    status: 'paid',
     date: '2026-08-21',
-    amount: -120,
+    amount: 120,
   },
   {
     id: 'tx-cash',
-    icon: 'payments',
     description: 'Compra em dinheiro',
-    category: 'Alimentação',
+    categoryId: 'food',
     type: 'expense',
-    nature: 'Variável',
-    paymentMethod: 'cash',
-    status: 'Pago',
+    nature: 'volatile',
+    method: 'cash',
+    status: 'paid',
     date: '2026-08-22',
-    amount: -25,
+    amount: 25,
   },
 ];
 
