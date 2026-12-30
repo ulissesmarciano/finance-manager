@@ -26,4 +26,9 @@ describe('CardsAccounts', () => {
     component.selectType('account-balance');
     expect(component.selectedType).toBe('account-balance');
   });
+
+  it('uses the issuer gradient and falls back for unknown issuers', () => {
+    expect(component.gradientForIssuer('BRADESCO')).toBe('from-red-600 to-red-800');
+    expect(component.gradientForIssuer('unknown-bank')).toBe(component.defaultCardGradient);
+  });
 });
