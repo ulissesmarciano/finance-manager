@@ -35,6 +35,15 @@ export class CreditCardComponent {
     return Math.round(Math.min(Math.max(percentage, 0), 100) * 10) / 10;
   }
 
+  private readonly currencyFormatter = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  });
+
+  formatCurrency(value: number): string {
+    return this.currencyFormatter.format(value);
+  }
+
   cardLimitRangeColor(limitPercentValue: number): string {
     if (limitPercentValue <= 0) {
       return 'bg-transparent';
