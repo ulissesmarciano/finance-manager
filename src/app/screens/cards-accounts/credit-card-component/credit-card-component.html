@@ -1,18 +1,18 @@
-<div class="card-surface surface-hover overflow-hidden p-0 rounded-lg shadow">
-  <div class="relative bg-linear-to-br p-5 text-primary-foreground" [class]="cardThemeClasses">
+<div [class]="'overflow-hidden p-0 rounded-lg shadow'">
+  <div [class]="'relative bg-linear-to-br p-5 text-primary-foreground ' + gradient()">
     <div class="absolute -right-8 -top-10 size-32 rounded-full bg-background-default/10"></div>
     <div class="flex items-center justify-between">
-      <h3 class="text-14 font-semibold">{{ card()?.name }}</h3>
-      <span class="text-12 opacity-80">{{ card()?.flag }}</span>
+      <h3 class="text-14 font-semibold">{{ cardName() }}</h3>
+      <span class="text-12 opacity-80">{{ brand() }}</span>
     </div>
     <div>
-      <p class="mt-8 font-display text-18 tracking-[0.3em]">{{ card()?.number }}</p>
+      <p class="mt-8 font-display text-18 tracking-[0.3em]">{{ cardNumber() }}</p>
       <div class="mt-4 flex items-end justify-between">
         <div>
           <p class="text-12 opacity-80">Fatura atual</p>
           <p class="text-20 font-bold">
-            @if (card()?.number) {
-              R$ {{ card()?.number }}
+            @if (balance()) {
+              R$ {{ balance() }}
             } @else {
               R$ 0,00
             }
@@ -20,7 +20,7 @@
         </div>
         <div class="text-right">
           <p class="text-12 opacity-80">Vence</p>
-          <p class="text-14 font-semibold">{{ card()?.expirationDate }}</p>
+          <p class="text-14 font-semibold">{{ due() }}</p>
         </div>
       </div>
     </div>
@@ -32,13 +32,13 @@
     </div>
     <div class="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
       <span
-        [class]="'block h-full rounded-full ' + cardLimitRangeColor(limitPercent)"
+        [class]="'block h-full rounded-full ' + cardLimitRangeColor(limitPercent ?? 0)"
         [style.width.%]="limitPercent"
       ></span>
     </div>
     <p class="mt-2 text-12 text-muted-foreground">
-      R$ {{ (card()?.cardLimit ?? 0) - (card()?.cardBalance ?? 0) }} disponíveis de R$
-      {{ card()?.cardLimit }}
+      R$ {{ (limit() ?? 0) - (balance() ?? 0) }} disponíveis de R$
+      {{ limit() }}
     </p>
   </div>
 </div>
