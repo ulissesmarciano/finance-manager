@@ -45,4 +45,11 @@ describe('CustomIcon', () => {
     expect(wrapper.classList).toContain('text-success');
     expect(wrapper.classList).not.toContain('bg-success-soft');
   });
+
+  it('should omit wrapper classes when variant classes are disabled', () => {
+    fixture.componentRef.setInput('useVariantClasses', false);
+    fixture.detectChanges();
+
+    expect(component.wrapperClasses()).toEqual([]);
+  });
 });
