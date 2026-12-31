@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Button } from '../../components/shared/button/button';
-import { Card, CreditCardComponent } from './credit-card-component/credit-card-component';
+import { CreditCardComponent } from './credit-card-component/credit-card-component';
 import { BankAccountList } from './bank-account-list/bank-account-list';
 import { CardComponent } from '../../components/shared/card-component/card-component';
-import { ChartConfiguration } from 'chart.js';
-import { creditCards } from '../../../data/finance';
+import { ChartConfiguration, ChartData } from 'chart.js';
+import { accounts, creditCards, currency } from '../../../data/finance';
 
 export interface CardAccountsState {
   type: 'credit-card' | 'account-balance';
@@ -16,38 +16,11 @@ export interface CardAccountsState {
   selector: 'app-cards-accounts',
   templateUrl: './cards-accounts.html',
 })
-export class CardsAccounts implements OnInit {
+export class CardsAccounts {
   readonly typeOptions: { value: CardAccountsState['type']; label: string; icon: string }[] = [
     { value: 'credit-card', label: 'Cartão de Crédito', icon: 'credit_card' },
     { value: 'account-balance', label: 'Contas e Poupança', icon: 'account_balance' },
   ];
-
-  readonly creditCard1: Card = {
-    name: 'Bradesco',
-    flag: 'Visa',
-    number: '•••• 4821',
-    expirationDate: '12 set',
-    cardLimit: 6000,
-    cardBalance: 1840.5,
-  };
-
-  readonly creditCard2: Card = {
-    name: 'PicPay',
-    flag: 'Mastercard',
-    number: '•••• 5678',
-    expirationDate: '25 out',
-    cardLimit: 5000,
-    cardBalance: 2500,
-  };
-
-  readonly creditCard3: Card = {
-    name: 'Inter',
-    flag: 'American Express',
-    number: '•••• 9012',
-    expirationDate: '15 nov',
-    cardLimit: 7000,
-    cardBalance: 6500,
-  };
 
   readonly categoryChartOptions: ChartConfiguration<'doughnut'>['options'] = {
     responsive: true,
@@ -74,6 +47,32 @@ export class CardsAccounts implements OnInit {
     sicoob: 'from-emerald-700 to-green-500',
   };
 
+  readonly accounts = accounts;
+  readonly donutChartItems = this.accounts.map((account) => ({
+    name: account.name,
+    value: currency(account.balance),
+  }));
+  readonly donutChartData: ChartData<'doughnut'> = {
+    labels: this.accounts.map((account) => account.name),
+    datasets: [
+      {
+        data: this.accounts.map((account) => account.balance),
+        backgroundColor: ['#03A9F4', '#F59E0B', '#24B47E', '#9B5DE5'],
+        borderColor: '#FFFFFF',
+        borderWidth: 1,
+        spacing: 4,
+      },
+    ],
+  };
+
+  readonly accountsList = this.accounts.map((account) => ({
+    id: account.id,
+    name: account.name,
+    bank: account.bank,
+    balance: account.balance,
+    kind: account.kind,
+  }));
+
   gradientForIssuer(issuerCode: string): string {
     return this.cardGradients[issuerCode.trim().toLowerCase()] ?? this.defaultCardGradient;
   }
@@ -83,6 +82,4 @@ export class CardsAccounts implements OnInit {
   selectType(value: CardAccountsState['type']): void {
     this.selectedType = value;
   }
-
-  ngOnInit(): void {}
 }
