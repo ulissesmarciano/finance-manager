@@ -206,36 +206,67 @@ export const categoryBreakdown = [
   { name: 'Lazer', value: 673, color: 'var(--color-chart-4)' },
 ];
 
-export const creditCards = [
+export interface CreditCard {
+  id: string;
+  issuerCode: string;
+  label: string;
+  brand: string;
+  last4: string;
+  balance: number;
+  limit: number;
+  due: string;
+}
+
+export const creditCards: CreditCard[] = [
   {
     id: 'c1',
-    label: 'FinFlow Platinum',
+    issuerCode: 'bradesco',
+    label: 'Bradesco',
     brand: 'Visa',
     last4: '4821',
     balance: 1840.5,
     limit: 6000,
     due: '12 set',
-    gradient: 'from-primary to-[oklch(0.52_0.16_262)]',
   },
   {
     id: 'c2',
-    label: 'Recompensas Diárias',
+    issuerCode: 'picpay',
+    label: 'PicPay',
     brand: 'Mastercard',
     last4: '9930',
-    balance: 620.15,
+    balance: 820.15,
     limit: 2500,
     due: '04 set',
-    gradient: 'from-[oklch(0.28_0.05_265)] to-[oklch(0.42_0.07_250)]',
   },
   {
     id: 'c3',
-    label: 'Viagem Amber',
+    issuerCode: 'inter',
+    label: 'Inter',
     brand: 'Amex',
     last4: '1207',
     balance: 2310,
     limit: 3000,
     due: '30 ago',
-    gradient: 'from-accent to-[oklch(0.66_0.16_45)]',
+  },
+  {
+    id: 'c4',
+    issuerCode: 'itau',
+    label: 'Itaú',
+    brand: 'Elo',
+    last4: '1207',
+    balance: 2810,
+    limit: 3000,
+    due: '30 ago',
+  },
+  {
+    id: 'c5',
+    issuerCode: 'banco-do-brasil',
+    label: 'Banco do Brasil',
+    brand: 'Visa',
+    last4: '1207',
+    balance: 3000,
+    limit: 3000,
+    due: '30 ago',
   },
 ];
 
