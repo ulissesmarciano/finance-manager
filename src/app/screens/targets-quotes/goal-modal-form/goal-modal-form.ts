@@ -8,8 +8,15 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import type { SavingsGoal } from '../data/targets-quotes-data';
 import { InputComponent } from '../../../components/shared/input-component/input-component';
+
+export interface GoalFormValue {
+  id: string;
+  name: string;
+  targetDate: string;
+  currentAmount: number;
+  targetAmount: number;
+}
 
 const positiveAmountValidator: ValidatorFn = (control) => {
   if (control.value === '') {
@@ -26,9 +33,9 @@ const positiveAmountValidator: ValidatorFn = (control) => {
   templateUrl: './goal-modal-form.html',
 })
 export class GoalModalForm {
-  goalToEdit = input<SavingsGoal | null>(null);
-  goalCreated = output<SavingsGoal>();
-  goalUpdated = output<SavingsGoal>();
+  goalToEdit = input<GoalFormValue | null>(null);
+  goalCreated = output<GoalFormValue>();
+  goalUpdated = output<GoalFormValue>();
   saved = output<void>();
 
   readonly goalForm = new FormGroup({
@@ -78,7 +85,7 @@ export class GoalModalForm {
     }
 
     const values = this.goalForm.getRawValue();
-    const goal: SavingsGoal = {
+    const goal: GoalFormValue = {
       id: this.goalToEdit()?.id || crypto.randomUUID(),
       name: values.goalName.trim(),
       targetDate: values.date,
