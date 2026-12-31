@@ -2,12 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { CardComponent } from '../../components/shared/card-component/card-component';
 import { TitlesComponent } from '../../components/shared/titles-component/titles-component';
-import {
-  TARGETS_QUOTES_DATA,
-  type BudgetCategory,
-  type TargetsQuotesData,
-  type SavingsGoal,
-} from './data/targets-quotes-data';
+
 import { EmptyState } from '../../components/shared/empty-state/empty-state';
 import { Modal } from '../../components/shared/modal/modal';
 import { TargetQuotesModalState } from './target-quotes-modal-state';
@@ -15,6 +10,8 @@ import { QuoteModalForm } from './quote-modal-form/quote-modal-form';
 import { Button } from '../../components/shared/button/button';
 import { GoalModalForm } from './goal-modal-form/goal-modal-form';
 import { GoalModalState } from './goal-modal-state';
+import { budgets, goals, type BudgetCategory } from '../../../data/finance';
+import type { GoalFormValue } from './goal-modal-form/goal-modal-form';
 
 @Component({
   imports: [
@@ -31,9 +28,9 @@ import { GoalModalState } from './goal-modal-state';
   templateUrl: './targets-quotes.html',
 })
 export class TargetsQuotes {
+  readonly data = signal({ budgets, goals });
   readonly goalModalState = inject(GoalModalState);
   readonly targetQuotesModalState = inject(TargetQuotesModalState);
-  readonly data = signal<TargetsQuotesData>(TARGETS_QUOTES_DATA);
   editingBudget: BudgetCategory | null = null;
   readonly totalBudget = computed(() =>
     this.data().budgets.reduce((total, budget) => total + budget.limit, 0),
@@ -78,10 +75,19 @@ export class TargetsQuotes {
     }));
   }
 
-  onGoalCreated(goal: SavingsGoal): void {
+  onGoalCreated(goal: GoalFormValue): void {
     this.data.update((data) => ({
       ...data,
-      goals: [...data.goals, goal],
+      goals: [
+        ...data.goals,
+        {
+          id: goal.id,
+          name: goal.name,
+          due: goal.targetDate,
+          saved: goal.currentAmount,
+          target: goal.targetAmount,
+        },
+      ],
     }));
   }
 

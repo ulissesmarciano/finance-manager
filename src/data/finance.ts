@@ -300,6 +300,12 @@ export const accountPerformance = {
   monthlyGrowthPercent: 6.4,
 } as const;
 
+export interface BudgetCategory {
+  category: string;
+  spent: number;
+  limit: number;
+}
+
 export const budgets = [
   { category: 'Moradia', spent: 2798, limit: 3000 },
   { category: 'Alimentação', spent: 1488, limit: 1600 },
@@ -310,9 +316,9 @@ export const budgets = [
 ];
 
 export const goals = [
-  { name: 'Reserva de Emergência', saved: 21500, target: 30000, due: 'Dez 2026' },
-  { name: 'Viagem ao Japão', saved: 4320, target: 9000, due: 'Mar 2027' },
-  { name: 'Carro Novo', saved: 11200, target: 28000, due: 'Ago 2027' },
+  { id: 'g1', name: 'Reserva de Emergência', saved: 21500, target: 30000, due: 'Dez 2026' },
+  { id: 'g2', name: 'Viagem ao Japão', saved: 4320, target: 9000, due: 'Mar 2027' },
+  { id: 'g3', name: 'Carro Novo', saved: 11200, target: 28000, due: 'Ago 2027' },
 ];
 
 export const getAccountBalanceSummary = () => {

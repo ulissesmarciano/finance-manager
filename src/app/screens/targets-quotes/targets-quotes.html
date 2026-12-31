@@ -61,16 +61,16 @@
             topIcon="target"
             [metricTitle]="goal.name"
             [metricLabel]="
-              goal.targetDate
-                ? 'Data alvo ' + (goal.targetDate | date: 'MMM y' : 'UTC' : 'pt-BR')
+              goal.due
+                ? 'Data alvo ' + (goal.due | date: 'MMM y' : 'UTC' : 'pt-BR')
                 : 'Sem data alvo'
             "
-            [value]="formatCurrency(goal.currentAmount)"
-            [foot]="'de ' + formatCurrency(goal.targetAmount)"
+            [value]="formatCurrency(goal.saved)"
+            [foot]="'de ' + formatCurrency(goal.target)"
             barType="single-bar"
             singleBarType="growing"
             valueRangeDisplay="completion"
-            [valueRange]="{ current: goal.currentAmount, total: goal.targetAmount }"
+            [valueRange]="{ current: goal.saved, total: goal.target }"
           ></app-card-component>
         }
       </div>
