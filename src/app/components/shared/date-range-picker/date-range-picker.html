@@ -8,16 +8,18 @@
       <input
         class="text-14! text-muted-foreground!"
         matStartDate
+        [value]="startDate"
         placeholder="Data inicial"
         aria-label="Data inicial"
-        (dateChange)="startDate = $event.value"
+        (dateChange)="onStartDateChange($event.value)"
       />
       <input
         class="text-14! text-muted-foreground!"
         matEndDate
+        [value]="endDate"
         placeholder="Data final"
         aria-label="Data final"
-        (dateChange)="endDate = $event.value"
+        (dateChange)="onEndDateChange($event.value)"
       />
     </mat-date-range-input>
     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>

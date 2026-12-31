@@ -7,19 +7,18 @@ import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { TransactionModalState } from './transaction-modal-state';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import type { Transaction } from './transactions-data';
+import type { Transaction } from '../../../data/finance';
 
 registerLocaleData(localePt, 'pt-BR');
 
 const testTransaction: Transaction = {
   id: 'tx-test-design',
-  icon: 'account_balance_wallet',
   description: 'Freelance de design',
-  category: 'Salário',
+  categoryId: 'freelance',
   type: 'income',
-  nature: 'Variável',
-  paymentMethod: 'pix',
-  status: 'Pago',
+  nature: 'volatile',
+  method: 'pix',
+  status: 'paid',
   date: '2026-08-21',
   amount: 850,
 };
@@ -60,7 +59,7 @@ describe('Transactions', () => {
     seedTransaction();
     component.onFiltersChange({
       type: 'income',
-      nature: 'Fixa',
+      nature: 'fixed',
       paymentMethod: 'pix',
     });
     fixture.detectChanges();
@@ -75,7 +74,7 @@ describe('Transactions', () => {
     seedTransaction();
     component.onFiltersChange({
       type: 'income',
-      nature: 'Fixa',
+      nature: 'fixed',
       paymentMethod: 'pix',
     });
     fixture.detectChanges();
@@ -163,11 +162,11 @@ describe('Transactions', () => {
     ).toBe(true);
     component.onFiltersChange({
       type: 'all',
-      nature: 'Fixa',
+      nature: 'fixed',
       paymentMethod: 'all',
     });
     expect(
-      component.filteredTransactions().every((transaction) => transaction.nature === 'Fixa'),
+      component.filteredTransactions().every((transaction) => transaction.nature === 'fixed'),
     ).toBe(true);
     component.onFiltersChange({
       type: 'all',
@@ -175,11 +174,11 @@ describe('Transactions', () => {
       paymentMethod: 'pix',
     });
     expect(
-      component.filteredTransactions().every((transaction) => transaction.paymentMethod === 'pix'),
+      component.filteredTransactions().every((transaction) => transaction.method === 'pix'),
     ).toBe(true);
     component.onFiltersChange({
       type: 'income',
-      nature: 'Variável',
+      nature: 'volatile',
       paymentMethod: 'pix',
     });
     expect(component.filteredTransactions().map((transaction) => transaction.id)).toContain(
@@ -187,24 +186,49 @@ describe('Transactions', () => {
     );
     component.onFiltersChange({
       type: 'income',
-      nature: 'Fixa',
+      nature: 'fixed',
       paymentMethod: 'pix',
     });
+    expect(component.filteredTransactions()).toEqual([]);
+  });
+
+  it('should filter transactions by date range', () => {
+    seedTransaction();
+
+    component.onFiltersChange({
+      type: 'all',
+      nature: 'all',
+      paymentMethod: 'all',
+      startDate: new Date(2026, 7, 20),
+      endDate: new Date(2026, 7, 22),
+    });
+
+    expect(component.filteredTransactions().map((transaction) => transaction.id)).toContain(
+      testTransaction.id,
+    );
+
+    component.onFiltersChange({
+      type: 'all',
+      nature: 'all',
+      paymentMethod: 'all',
+      startDate: new Date(2026, 8, 1),
+      endDate: new Date(2026, 8, 30),
+    });
+
     expect(component.filteredTransactions()).toEqual([]);
   });
 
   it('should add a newly created transaction to the table', () => {
     component.onTransactionCreated({
       id: 'tx-new',
-      icon: 'account_balance_wallet',
       description: 'Nova transação',
-      category: 'Moradia',
+      categoryId: 'housing',
       type: 'expense',
-      nature: 'Fixa',
-      paymentMethod: 'pix',
-      status: 'Pendente',
+      nature: 'fixed',
+      method: 'pix',
+      status: 'pending',
       date: '2026-10-22',
-      amount: -25,
+      amount: 25,
     });
 
     expect(component.filteredTransactions()[0].id).toBe('tx-new');

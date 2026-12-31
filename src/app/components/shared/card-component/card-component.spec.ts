@@ -22,6 +22,24 @@ describe('CardComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should render summary values supplied by its caller', () => {
+    fixture.componentRef.setInput('type', 'summary');
+    fixture.componentRef.setInput('summaryValue', 'R$ 1.234,56');
+    fixture.componentRef.setInput('summaryMetrics', [
+      { label: 'Saldo investido', value: 'R$ 500,00' },
+      { label: 'Saldo disponível', value: 'R$ 734,56' },
+    ]);
+    fixture.detectChanges();
+
+    const textContent = fixture.nativeElement.textContent as string;
+
+    expect(textContent).toContain('R$ 1.234,56');
+    expect(textContent).toContain('Saldo investido');
+    expect(textContent).toContain('R$ 500,00');
+    expect(textContent).toContain('Saldo disponível');
+    expect(textContent).toContain('R$ 734,56');
+  });
+
   it('should open the budget options menu and emit the selected action', () => {
     fixture.componentRef.setInput('type', 'budget');
     fixture.componentRef.setInput('optionsIcon', 'more_vert');

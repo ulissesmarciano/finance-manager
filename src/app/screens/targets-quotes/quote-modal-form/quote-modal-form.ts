@@ -8,7 +8,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import type { BudgetCategory } from '../data/targets-quotes-data';
+import type { BudgetCategory } from '../../../../data/finance';
 
 const positiveAmountValidator: ValidatorFn = (control) => {
   if (control.value === '') {
