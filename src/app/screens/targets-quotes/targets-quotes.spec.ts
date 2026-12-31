@@ -5,8 +5,9 @@ import localePt from '@angular/common/locales/pt';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { TargetsQuotes } from './targets-quotes';
-import { TARGETS_QUOTES_DATA } from './data/targets-quotes-data';
+
 import { GoalModalForm } from './goal-modal-form/goal-modal-form';
+import { budgets, goals } from '../../../data/finance';
 
 registerLocaleData(localePt, 'pt-BR');
 
@@ -32,11 +33,11 @@ describe('TargetsQuotes', () => {
   it('should render budget categories and savings goals from its data', () => {
     const textContent = fixture.nativeElement.textContent;
 
-    expect(textContent).toContain(TARGETS_QUOTES_DATA.budgets[0].category);
-    expect(textContent).toContain(TARGETS_QUOTES_DATA.goals[0].name);
+    expect(textContent).toContain(budgets[0].category);
+    expect(textContent).toContain(goals[0].name);
     expect(
       fixture.nativeElement.querySelectorAll('app-card-component[type="budget"]'),
-    ).toHaveLength(TARGETS_QUOTES_DATA.budgets.length);
+    ).toHaveLength(budgets.length);
   });
 
   it('should show when a goal has no target date', () => {
@@ -47,9 +48,9 @@ describe('TargetsQuotes', () => {
         {
           id: 'goal-without-date',
           name: 'Meta sem data',
-          targetDate: '',
-          currentAmount: 500,
-          targetAmount: 1000,
+          due: '',
+          saved: 500,
+          target: 1000,
         },
       ],
     }));
@@ -84,9 +85,9 @@ describe('TargetsQuotes', () => {
   });
 
   it('should calculate summary values from all budgets and update when one is added', () => {
-    expect(component.totalBudget()).toBe(11500);
-    expect(component.spentToDate()).toBe(9144);
-    expect(component.categoriesNearLimit()).toBe(2);
+    expect(component.totalBudget()).toBe(8500);
+    expect(component.spentToDate()).toBe(6694);
+    expect(component.categoriesNearLimit()).toBe(3);
 
     component.data.update((data) => ({
       ...data,
@@ -94,10 +95,10 @@ describe('TargetsQuotes', () => {
     }));
     fixture.detectChanges();
 
-    expect(component.totalBudget()).toBe(11700);
-    expect(component.spentToDate()).toBe(9324);
-    expect(component.categoriesNearLimit()).toBe(3);
-    expect(fixture.nativeElement.textContent).toContain(component.formatCurrency(11700));
+    expect(component.totalBudget()).toBe(8700);
+    expect(component.spentToDate()).toBe(6874);
+    expect(component.categoriesNearLimit()).toBe(4);
+    expect(fixture.nativeElement.textContent).toContain(component.formatCurrency(8700));
     expect(fixture.nativeElement.textContent).toContain('Pets');
   });
 
@@ -150,9 +151,13 @@ describe('TargetsQuotes', () => {
     const budgetToDelete = component.data().budgets[0];
 
     component.onDeleteBudgetRequested(budgetToDelete);
+    fixture.detectChanges();
 
     expect(component.data().budgets).not.toContain(budgetToDelete);
-    expect(component.data().budgets).toHaveLength(TARGETS_QUOTES_DATA.budgets.length - 1);
+    expect(component.data().budgets).toHaveLength(budgets.length - 1);
+    expect(
+      fixture.nativeElement.querySelectorAll('app-card-component[type="budget"]'),
+    ).toHaveLength(budgets.length - 1);
   });
 
   it('should open the edit quote modal when clicking the edit option', () => {
