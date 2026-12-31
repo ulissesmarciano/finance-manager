@@ -21,7 +21,7 @@ describe('BankAccountList', () => {
 
   it('should use icons based on account type', () => {
     expect(component.getAccountIcon('Poupança')).toBe('savings');
-    expect(component.getAccountIcon('Investimentos')).toBe('account_balance');
+    expect(component.getAccountIcon('Corretora')).toBe('account_balance');
     expect(component.getAccountIcon('Corrente')).toBe('account_balance_wallet');
   });
 
