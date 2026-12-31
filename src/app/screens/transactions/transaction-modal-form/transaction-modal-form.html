@@ -54,9 +54,9 @@
       label="Forma de pagamento"
       type="select"
       [options]="paymentOptions"
-      formControlName="paymentMethod"
-      [hasError]="hasError(form.controls.paymentMethod)"
-      [errorMessage]="getErrorMessage(form.controls.paymentMethod)"
+      formControlName="method"
+      [hasError]="hasError(form.controls.method)"
+      [errorMessage]="getErrorMessage(form.controls.method)"
     ></app-input-component>
   </div>
   <div class="flex flex-col gap-2">
@@ -64,17 +64,17 @@
     <div class="flex flex-wrap items-center gap-2 w-full rounded-lg bg-secondary p-1">
       <app-button
         class="min-w-0 flex-1 [&>button]:w-full"
-        [variant]="form.controls.nature.value === 'Fixa' ? 'secondary' : 'third'"
+        [variant]="form.controls.nature.value === 'fixed' ? 'secondary' : 'third'"
         size="sm"
         label="Fixa"
-        (clicked)="selectNature('Fixa')"
+        (clicked)="selectNature('fixed')"
       ></app-button>
       <app-button
         class="min-w-0 flex-1 [&>button]:w-full"
-        [variant]="form.controls.nature.value === 'Variável' ? 'secondary' : 'third'"
+        [variant]="form.controls.nature.value === 'volatile' ? 'secondary' : 'third'"
         size="sm"
         label="Variável"
-        (clicked)="selectNature('Variável')"
+        (clicked)="selectNature('volatile')"
       ></app-button>
     </div>
   </div>

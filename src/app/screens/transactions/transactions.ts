@@ -4,7 +4,7 @@ import {
   type TransactionFiltersState,
 } from './transaction-filters/transaction-filters';
 import { TransactionsTable } from './transactions-table/transactions-table';
-import { TRANSACTIONS, type Transaction } from './transactions-data';
+import { transactions as seedTransactions, type Transaction } from '../../../data/finance';
 import { Modal } from '../../components/shared/modal/modal';
 import { TransactionModalForm } from './transaction-modal-form/transaction-modal-form';
 import { TransactionModalState } from './transaction-modal-state';
@@ -28,14 +28,16 @@ import { EmptyState } from '../../components/shared/empty-state/empty-state';
 export class Transactions {
   readonly transactionModalState = inject(TransactionModalState);
   @ViewChild(TransactionFilters) private transactionFilters!: TransactionFilters;
-  private transactions: Transaction[] = [...TRANSACTIONS];
+  private transactions: Transaction[] = [...seedTransactions];
   hasTransactions = signal(this.transactions.length > 0);
   private activeFilters: TransactionFiltersState = {
     type: 'all',
     nature: 'all',
     paymentMethod: 'all',
+    startDate: null,
+    endDate: null,
   };
-  filteredTransactions = signal<Transaction[]>([...TRANSACTIONS]);
+  filteredTransactions = signal<Transaction[]>([...this.transactions]);
   editingTransaction: Transaction | null = null;
 
   onFiltersChange(filters: TransactionFiltersState): void {
@@ -116,10 +118,26 @@ export class Transactions {
           this.activeFilters.nature === 'all' || transaction.nature === this.activeFilters.nature;
         const matchesPaymentMethod =
           this.activeFilters.paymentMethod === 'all' ||
-          transaction.paymentMethod === this.activeFilters.paymentMethod;
+          transaction.method === this.activeFilters.paymentMethod;
+        const transactionDate = transaction.date;
+        const matchesStartDate =
+          !this.activeFilters.startDate ||
+          transactionDate >= this.toDateKey(this.activeFilters.startDate);
+        const matchesEndDate =
+          !this.activeFilters.endDate ||
+          transactionDate <= this.toDateKey(this.activeFilters.endDate);
 
-        return matchesType && matchesNature && matchesPaymentMethod;
+        return (
+          matchesType && matchesNature && matchesPaymentMethod && matchesStartDate && matchesEndDate
+        );
       }),
     );
+  }
+
+  private toDateKey(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 }

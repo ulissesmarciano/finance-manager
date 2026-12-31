@@ -26,4 +26,19 @@ describe('CardsAccounts', () => {
     component.selectType('account-balance');
     expect(component.selectedType).toBe('account-balance');
   });
+
+  it('uses the issuer gradient and falls back for unknown issuers', () => {
+    expect(component.gradientForIssuer('BRADESCO')).toBe('from-red-600 to-red-800');
+    expect(component.gradientForIssuer('unknown-bank')).toBe(component.defaultCardGradient);
+  });
+
+  it('builds one doughnut dataset from the account balances', () => {
+    expect(component.donutChartData.labels).toEqual(
+      component.accounts.map((account) => account.name),
+    );
+    expect(component.donutChartData.datasets).toHaveLength(1);
+    expect(component.donutChartData.datasets[0].data).toEqual(
+      component.accounts.map((account) => account.balance),
+    );
+  });
 });

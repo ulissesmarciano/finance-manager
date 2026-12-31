@@ -14,10 +14,15 @@ import {
   InputComponent,
   SelectOption,
 } from '../../../components/shared/input-component/input-component';
-import type { Transaction } from '../transactions-data';
-
-type TransactionType = Transaction['type'];
-type TransactionNature = Transaction['nature'];
+import {
+  categories,
+  isCategoryId,
+  type PaymentMethod,
+  type Transaction,
+  type TransactionNature,
+  type TransactionType,
+} from '../../../../data/finance';
+import { PAYMENT_METHOD_OPTIONS } from '../payment-methods';
 
 const positiveAmountValidator: ValidatorFn = (control) => {
   if (control.value === '') {
@@ -45,20 +50,16 @@ export class TransactionModalForm {
   ];
 
   readonly categoryOptions: SelectOption[] = [
-    { value: 'home', label: 'Moradia' },
-    { value: 'food', label: 'Alimentação' },
-    { value: 'transport', label: 'Transporte' },
-    { value: 'leisure', label: 'Lazer' },
-    { value: 'wage', label: 'Salário' },
+    { value: 'salary', label: categories.salary.name },
+    { value: 'housing', label: categories.housing.name },
+    { value: 'food', label: categories.food.name },
+    { value: 'freelance', label: categories.freelance.name },
+    { value: 'transport', label: categories.transport.name },
+    { value: 'leisure', label: categories.leisure.name },
+    { value: 'investments', label: categories.investments.name },
   ];
 
-  readonly paymentOptions: SelectOption[] = [
-    { value: 'pix', label: 'Pix' },
-    { value: 'credit_card', label: 'Cartão de Crédito' },
-    { value: 'debit_card', label: 'Cartão de Débito' },
-    { value: 'cash', label: 'Dinheiro' },
-    { value: 'savings', label: 'Poupança' },
-  ];
+  readonly paymentOptions = PAYMENT_METHOD_OPTIONS;
 
   readonly form = new FormGroup({
     description: new FormControl('', {
@@ -73,16 +74,16 @@ export class TransactionModalForm {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    category: new FormControl(this.categoryOptions[0].value, {
+    category: new FormControl('housing', {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    paymentMethod: new FormControl(this.paymentOptions[0].value, {
+    method: new FormControl<PaymentMethod>(PAYMENT_METHOD_OPTIONS[0].value, {
       nonNullable: true,
       validators: [Validators.required],
     }),
     type: new FormControl<TransactionType>('expense', { nonNullable: true }),
-    nature: new FormControl<TransactionNature>('Fixa', { nonNullable: true }),
+    nature: new FormControl<TransactionNature>('fixed', { nonNullable: true }),
   });
 
   private readonly snackBar = inject(MatSnackBar);
@@ -100,8 +101,8 @@ export class TransactionModalForm {
         description: transaction.description,
         amount: String(Math.abs(transaction.amount)),
         date: transaction.date,
-        category: this.categoryValueFor(transaction.category),
-        paymentMethod: transaction.paymentMethod,
+        category: transaction.categoryId,
+        method: transaction.method,
         type: transaction.type,
         nature: transaction.nature,
       });
@@ -151,8 +152,7 @@ export class TransactionModalForm {
     }
 
     const values = this.form.getRawValue();
-    const category = this.categoryOptions.find((option) => option.value === values.category);
-    if (!category) {
+    if (!isCategoryId(values.category)) {
       this.form.controls.category.setErrors({ unknownOption: true });
       this.form.controls.category.markAsTouched();
       return;
@@ -164,24 +164,23 @@ export class TransactionModalForm {
       ? {
           ...existing,
           description: values.description.trim(),
-          category: category.label,
+          categoryId: values.category,
           type: values.type,
           nature: values.nature,
-          paymentMethod: values.paymentMethod,
+          method: values.method,
           date: values.date,
-          amount: values.type === 'income' ? amount : -amount,
+          amount,
         }
       : {
           id: `tx-${Date.now()}-${crypto.randomUUID()}`,
-          icon: 'account_balance_wallet',
           description: values.description.trim(),
-          category: category.label,
+          categoryId: values.category,
           type: values.type,
           nature: values.nature,
-          paymentMethod: values.paymentMethod,
-          status: 'Pendente',
+          method: values.method,
+          status: 'pending',
           date: values.date,
-          amount: values.type === 'income' ? amount : -amount,
+          amount,
         };
 
     if (existing) {
@@ -209,10 +208,10 @@ export class TransactionModalForm {
       description: '',
       amount: '',
       date: this.today(),
-      category: this.categoryOptions[0].value,
-      paymentMethod: this.paymentOptions[0].value,
+      category: 'housing',
+      method: PAYMENT_METHOD_OPTIONS[0].value,
       type: 'expense',
-      nature: 'Fixa',
+      nature: 'fixed',
     });
   }
 
@@ -220,16 +219,5 @@ export class TransactionModalForm {
     const now = new Date();
     now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
     return now.toISOString().slice(0, 10);
-  }
-
-  private categoryValueFor(categoryLabel: string): string {
-    let option = this.categoryOptions.find((item) => item.label === categoryLabel);
-
-    if (!option) {
-      option = { value: categoryLabel, label: categoryLabel };
-      this.categoryOptions.push(option);
-    }
-
-    return option.value;
   }
 }

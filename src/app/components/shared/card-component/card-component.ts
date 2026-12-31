@@ -25,6 +25,11 @@ interface DonutChartItem {
   value: string;
 }
 
+interface SummaryMetric {
+  label: string;
+  value: string;
+}
+
 @Component({
   imports: [
     Metric,
@@ -51,6 +56,8 @@ export class CardComponent {
   versusPercentage = input<number>(0);
   metricChipValue = input<string>('');
   metricTitle = input<string>('');
+  summaryValue = input<string>('');
+  summaryMetrics = input<SummaryMetric[]>([]);
   metricLabel = input<string>('');
   title = input<string>('');
   value = input<string>('');
