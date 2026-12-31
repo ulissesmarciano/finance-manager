@@ -45,7 +45,7 @@ export class BankAccountList {
       return 'savings';
     }
 
-    if (accountType === 'Investimentos') {
+    if (accountType === 'Corretora') {
       return 'account_balance';
     }
 
