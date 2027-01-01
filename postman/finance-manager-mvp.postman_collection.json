@@ -1,0 +1,435 @@
+{
+  "info": {
+    "_postman_id": "d63ef3a8-2b12-4f78-9b2c-51f8e2a4d901",
+    "name": "Finance Manager API - MVP Mock",
+    "description": "Collection inicial para simular autenticação, transações e resumo do dashboard. Substitua a variável baseUrl pela URL gerada pelo Postman Mock Server.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://YOUR-MOCK-ID.mock.pstmn.io"
+    },
+    {
+      "key": "token",
+      "value": "mock-access-token"
+    },
+    {
+      "key": "transactionId",
+      "value": "tx-1001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Cadastrar usuário",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ana Silva\",\n  \"email\": \"ana@example.com\",\n  \"password\": \"Senha-forte-de-exemplo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          },
+          "response": [
+            {
+              "name": "201 - Usuário cadastrado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Ana Silva\",\n  \"email\": \"ana@example.com\",\n  \"password\": \"Senha-forte-de-exemplo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/api/auth/register"
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"usr-1001\",\n  \"name\": \"Ana Silva\",\n  \"email\": \"ana@example.com\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"Senha-forte-de-exemplo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": [
+            {
+              "name": "200 - Login realizado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"Senha-forte-de-exemplo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/api/auth/login"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"accessToken\": \"mock-access-token\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"user\": {\n    \"id\": \"usr-1001\",\n    \"name\": \"Ana Silva\",\n    \"email\": \"ana@example.com\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.accessToken) pm.collectionVariables.set('token', response.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Usuário autenticado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "response": [
+            {
+              "name": "200 - Dados do usuário",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/auth/me"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"usr-1001\",\n  \"name\": \"Ana Silva\",\n  \"email\": \"ana@example.com\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transações",
+      "item": [
+        {
+          "name": "Listar transações recentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/transactions?limit=6"
+          },
+          "response": [
+            {
+              "name": "200 - Lista de transações",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/transactions?limit=6"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"tx-1001\",\n    \"date\": \"2026-08-24\",\n    \"description\": \"Supermercado\",\n    \"categoryId\": \"food\",\n    \"type\": \"expense\",\n    \"nature\": \"volatile\",\n    \"status\": \"paid\",\n    \"method\": \"credit_card\",\n    \"amount\": 312.4\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Criar transação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-08-24\",\n  \"description\": \"Supermercado\",\n  \"categoryId\": \"food\",\n  \"type\": \"expense\",\n  \"nature\": \"volatile\",\n  \"status\": \"paid\",\n  \"method\": \"credit_card\",\n  \"amount\": 312.4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/transactions"
+          },
+          "response": [
+            {
+              "name": "201 - Transação criada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"date\": \"2026-08-24\",\n  \"description\": \"Supermercado\",\n  \"categoryId\": \"food\",\n  \"type\": \"expense\",\n  \"nature\": \"volatile\",\n  \"status\": \"paid\",\n  \"method\": \"credit_card\",\n  \"amount\": 312.4\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/api/transactions"
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"tx-1001\",\n  \"date\": \"2026-08-24\",\n  \"description\": \"Supermercado\",\n  \"categoryId\": \"food\",\n  \"type\": \"expense\",\n  \"nature\": \"volatile\",\n  \"status\": \"paid\",\n  \"method\": \"credit_card\",\n  \"amount\": 312.4\n}"
+            }
+          ]
+        },
+        {
+          "name": "Consultar transação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+          },
+          "response": [
+            {
+              "name": "200 - Transação",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"tx-1001\",\n  \"date\": \"2026-08-24\",\n  \"description\": \"Supermercado\",\n  \"categoryId\": \"food\",\n  \"type\": \"expense\",\n  \"nature\": \"volatile\",\n  \"status\": \"paid\",\n  \"method\": \"credit_card\",\n  \"amount\": 312.4\n}"
+            }
+          ]
+        },
+        {
+          "name": "Atualizar transação",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+          },
+          "response": [
+            {
+              "name": "200 - Transação atualizada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"paid\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"tx-1001\",\n  \"date\": \"2026-08-24\",\n  \"description\": \"Supermercado\",\n  \"categoryId\": \"food\",\n  \"type\": \"expense\",\n  \"nature\": \"volatile\",\n  \"status\": \"paid\",\n  \"method\": \"credit_card\",\n  \"amount\": 312.4\n}"
+            }
+          ]
+        },
+        {
+          "name": "Excluir transação",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+          },
+          "response": [
+            {
+              "name": "204 - Transação excluída",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Resumo mensal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/dashboard/summary?period=2026-08"
+          },
+          "response": [
+            {
+              "name": "200 - Resumo do dashboard",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/dashboard/summary?period=2026-08"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"period\": \"2026-08\",\n  \"income\": 10670,\n  \"expenses\": 6870,\n  \"savings\": 3800,\n  \"savingsRate\": 35.61,\n  \"expensesByCategory\": [\n    { \"categoryId\": \"housing\", \"amount\": 2798 },\n    { \"categoryId\": \"food\", \"amount\": 1488 },\n    { \"categoryId\": \"transport\", \"amount\": 983 },\n    { \"categoryId\": \"leisure\", \"amount\": 673 }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
